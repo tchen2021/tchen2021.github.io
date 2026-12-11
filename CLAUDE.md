@@ -27,7 +27,9 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 - Nothing left from the Quarto scaffold or template defaults (placeholder text, default footer, "Welcome to my website").
 
 ### Navigation (CMU)
-- Fixed (pinned) top navbar with 2–3 items only: Projects, Research, About. Deeper content goes on sub-pages or dropdowns.
+- Fixed (pinned) top navbar. Site title on the left (Home); everything else on the right.
+- 3 main items only: Projects, Research, About. Deeper content goes on sub-pages or dropdowns.
+- After a thin divider, quick links (as on nhindsbo.com): Resume (PDF) and Contact (`about.qmd#contact`) with icons, then LinkedIn and GitHub icons. They are visually separate so the main menu still reads as 3 items. On mobile everything collapses into the hamburger menu.
 - Work (Projects): 1 click, in the navbar and on the home page.
 - Return to Home: 1 click, kept separate from the menu items (the site title/logo on the left).
 - About: 1 click, in the navbar.
@@ -48,7 +50,15 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 ### Project / case-study pages (CMU)
 - Include only projects that show ability and are relevant to target roles. Order them strongest first (AI/ML before aerospace).
 - Use the same format on every project and clearly label academic projects (listing `categories`, e.g. `Academic`, `Research`, `AI/ML`, `Aerospace`).
-- Sections, in order: Problem/Purpose, My Role, Approach & Tools, Results/Outcome, Reflection.
+- Page layout (modeled on nhindsbo.com/projects/refueling-satellite; template: `projects/cal-poly-dbf-propulsion/index.qmd`):
+  - Header (`body-classes: project-page` hides Quarto's title block): eyebrow line "Place · years", title, large subtitle, 2–4 sentence summary
+  - Meta box right under the summary: Role, Team (collaborators/advisor), Timeline, Tools
+  - Related documents: "Read in browser" + "Download PDF" links and a collapsible iframe preview
+  - Key-result stat tiles, then a hero image
+  - Sections, in order: The problem, My role, What we did, Results and limits, Reflection
+  - Bottom: previous/next project links plus "All projects"
+- Tools live in the header meta box rather than a separate section, so readers see them right away.
+- Listing order uses an `order:` field in each project (lower = first); listing shows image, title, subtitle, categories.
 - Tell the story with a focus on Tyson's individual contribution: process, decisions, limitations and challenges, deliverables and outcome. In team projects, say who did what.
 - Name the technical tools, methods and frameworks used.
 - Reflection: what was learned and ideas for future work.

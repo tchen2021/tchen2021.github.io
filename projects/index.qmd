@@ -1,5 +1,14 @@
 ---
 title: "Projects"
+toc: false
+listing:
+  contents: "*/index.qmd"
+  type: grid
+  grid-columns: 2
+  sort: "order"              # manual order, strongest first (set `order:` in each project)
+  categories: true
+  fields: [image, title, subtitle, categories]
+  image-height: 220px
 ---
 
-Coming soon.
+Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.

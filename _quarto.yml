@@ -7,13 +7,25 @@ website:
   title: "Tyson Chen"
   navbar:
     pinned: true               # fixed menu bar
-    left:
+    right:                     # site title stays left (Home); everything else on the right
       - text: "Projects"
         href: projects/index.qmd
       - text: "Research"
         href: research.qmd
       - text: "About"
         href: about.qmd
+      - text: "Resume"         # quick links, styled apart from the 3 main items in styles.css
+        icon: file-earmark-pdf
+        href: files/tyson-chen-resume.pdf
+      - text: "Contact"
+        icon: envelope
+        href: about.qmd#contact
+      - icon: linkedin
+        href: https://www.linkedin.com/in/tyson-chen13
+        aria-label: "LinkedIn"
+      - icon: github
+        href: https://github.com/tchen2021
+        aria-label: "GitHub"
 
 format:
   html:
