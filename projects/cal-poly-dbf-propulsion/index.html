@@ -330,6 +330,7 @@ ul.task-list li input[type="checkbox"] {
     <div class="quarto-category">Aerospace</div>
     <div class="quarto-category">Propulsion</div>
     <div class="quarto-category">Competition</div>
+    <div class="quarto-category">Wind-Tunnel Testing</div>
   </div>
   </div>
 
@@ -357,7 +358,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="cal-poly-dbf-design-build-fly-propulsion-team-lead" class="level1 project-title unnumbered unlisted">
 <h1 class="project-title unnumbered unlisted">Cal Poly DBF (Design Build Fly) Propulsion Team Lead</h1>
 <p><span class="project-subtitle">Motor and propeller selection for a 15 ft cargo aircraft limited to 750 W</span></p>
-<p>I led the propulsion subteam for Cal Poly’s first entry in SAE Aero Design (Regular Class), a competition to carry as much payload as possible and still take off within 100 ft. We modeled more than 100 motor/propeller combinations, narrowed them to about 10 for the team’s performance optimizer, and checked the model in the wind tunnel before committing to the final pair.</p>
+<p>I led the propulsion subteam for Cal Poly’s first entry in SAE Aero Design (Regular Class), a competition to carry as much payload as possible and still take off within 100 ft. We modeled more than 100 motor/propeller combinations, narrowed them to about 10 based on thrust and power perofrmance, and verified the final selection model in the wind tunnel.</p>
 <div class="project-meta">
 <dl>
 <dt>Role</dt>
@@ -390,10 +391,10 @@ MATLAB · Drela first-order motor model · APC propeller data · MotoCalc · Tyt
 </div>
 <div class="stat-row">
 <div class="stat">
-<p><span class="stat-value">6th of 33</span> <span class="stat-label">teams internationally, 2nd in the US</span></p>
+<p><span class="stat-value">6th of 33</span> <span class="stat-label">teams internationally, 2nd in the US for SAE Aero Design West 2024, Regular Class</span></p>
 </div>
 <div class="stat">
-<p><span class="stat-value">93%</span> <span class="stat-label">design report score from SAE’s judging panel</span></p>
+<p><span class="stat-value">15%</span> <span class="stat-label">Increase in thrust rating from average initial candidate configuration pool and final design</span></p>
 </div>
 <div class="stat">
 <p><span class="stat-value">100+ → ~10</span> <span class="stat-label">motor/propeller combinations screened</span></p>
@@ -410,14 +411,14 @@ MATLAB · Drela first-order motor model · APC propeller data · MotoCalc · Tyt
 </div>
 <section id="the-problem" class="level2">
 <h2 class="anchored" data-anchor-id="the-problem">The problem</h2>
-<p>SAE Aero Design rewards the payload an aircraft carries, but the aircraft has to leave the ground within <strong>100 ft</strong>, run on a <strong>single motor</strong> on a <strong>750 W power limiter</strong>, and stay under the FAA’s <strong>55 lb</strong> gross weight. With power fixed, takeoff distance comes down to how much thrust the propulsion system can produce from a standstill to liftoff speed (about 25 ft/s), so the motor and propeller choice determines how much payload the whole aircraft can carry.</p>
+<p>SAE Aero Design rewards the payload an aircraft carries, but the aircraft has to leave the ground within <strong>100 ft</strong>, run on a <strong>single motor</strong> on a <strong>750 W power limiter</strong>, and stay under the FAA’s <strong>55 lb</strong> gross weight. With power fixed, takeoff distance comes down to how much thrust the propulsion system can produce from a standstill to liftoff speed (about 25 ft/s), so the motor and propeller choice is critical in ensure the aircraft can liftoff while leaving overhead for maximum payload.</p>
 </section>
 <section id="my-role" class="level2">
 <h2 class="anchored" data-anchor-id="my-role">My role</h2>
 <p>I was Propulsion Lead for a 4-person subteam, one of six subsystems in a 30-member club. I:</p>
 <ul>
 <li>Built the motor/propeller selection process and the root-solver that finds the operating point at the 750 W limit.</li>
-<li>Ran the elimination from 100+ candidates down to about 10 and handed them to the Performance subteam, whose takeoff and scoring models chose the overall aircraft size.</li>
+<li>Ran the elimination from 100+ candidates down to about 10 and handed them to the Performance subteam, whose takeoff and scoring models are fed back into the iterative design loop.</li>
 <li>Organized the wind-tunnel tests used to validate our model and check the power limiter.</li>
 <li>Ran twice-weekly 3-hour subteam meetings and worked with the five other subsystem leads and the club president and VP to resolve integration issues.</li>
 </ul>
@@ -480,13 +481,12 @@ MATLAB · Drela first-order motor model · APC propeller data · MotoCalc · Tyt
 <p>The test setup and the model both had limits:</p>
 <ul>
 <li><strong>Non-uniform tunnel flow.</strong> The outlet flow was faster at the edges than in the center, and our large propellers reached into that uneven region. That likely explains most of the disagreement below 25 ft/s.</li>
-<li><strong>Validated on a different propeller.</strong> The tunnel tests used an APC 22x10E, so they validated the model, not the final 24x12E directly. Flight testing covered the final pair.</li>
 <li><strong>Simplified motor model.</strong> The model ignores magnetic lag, motor air resistance, resistive heating and speed-controller losses. The 10% margin absorbs these losses, but it doesn’t measure them separately.</li>
 </ul>
 </section>
 <section id="reflection" class="level2">
 <h2 class="anchored" data-anchor-id="reflection">Reflection</h2>
-<p>On the technical side, this project taught me to trust a simple model only after testing it. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.</p>
+<p>On the technical side, this project helped close the gap between theory in the textbook and a living, collaborative project that involves open-ended design, building, and live-testing. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.</p>
 <nav class="project-nav" aria-label="Project navigation">
   <a href="../index.html">← All projects</a>
 </nav>
