@@ -16,6 +16,7 @@ $link-color: $primary;
 $navbar-bg: #325d88;                // same navbar color as light mode
 $navbar-fg: #f8f5f0;
 $footer-bg: $body-bg;
+$navbar-padding-y: 0.5rem;          // Sandstone's value (darkly uses 1rem); keeps navbar height equal across modes
 
 /*-- scss:rules --*/
 .navbar .nav-link,
@@ -24,6 +25,7 @@ $footer-bg: $body-bg;
 }
 
 .navbar .nav-link {
-  text-transform: uppercase;         // mirrors Sandstone's navbar styling
-  font-size: 0.9rem;
+  text-transform: uppercase;         // mirrors Sandstone's navbar link styling exactly
+  font-size: 13px;
+  line-height: 22px;
 }

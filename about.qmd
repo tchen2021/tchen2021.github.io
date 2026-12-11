@@ -21,7 +21,7 @@ about:
       href: https://github.com/tchen2021
     - icon: envelope
       text: Contact me
-      href: "#contact"
+      href: about.html#contact     # bare "#contact" gets rewritten to "/#contact" (home page)
 ---
 
 I earned my B.S. in Aerospace Engineering from California Polytechnic State University, San Luis Obispo, and am now pursuing an M.S. in AI Engineering – Mechanical Engineering at Carnegie Mellon University. As a future machine learning engineer, I aim to combine my engineering foundation with machine learning to make complex systems more optimized, reliable, and automated.
