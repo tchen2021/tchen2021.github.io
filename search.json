@@ -21,11 +21,46 @@
     "text": "Contact\nSend me a message about roles, research, or projects and I’ll reply by email.\n\n  \n    Name\n    \n  \n  \n    Email\n    \n  \n  \n    Message\n    \n  \n   \n  Send message"
   },
   {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html",
+    "href": "projects/cal-poly-dbf-propulsion/index.html",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
     "section": "",
-    "text": "Coming soon."
+    "text": "Cal Poly San Luis Obispo · 2023–2024\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\nI led the propulsion subteam for Cal Poly’s first entry in SAE Aero Design (Regular Class), a competition to carry as much payload as possible and still take off within 100 ft. We modeled more than 100 motor/propeller combinations, narrowed them to about 10 for the team’s performance optimizer, and checked the model in the wind tunnel before committing to the final pair.\n\n\nRole\n\nPropulsion Lead, 4-person subteam in a 30-member club\n\nTeam\n\nCal Poly Design Build Fly · faculty advisor Dr. Paulo Iscold\n\nTimeline\n\nSeptember 2023 – June 2024 · SAE Aero Design 2024\n\nTools\n\nMATLAB · Drela first-order motor model · APC propeller data · MotoCalc · Tyto Robotics 1780 dynamometer + RCBenchmark · Cal Poly Low-Speed Wind Tunnel\n\n\n\n\nTechnical Design Report (team report, 29 pages)\nRead in browser · Download PDF\n\n  Preview the report here"
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#the-problem",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#the-problem",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "The problem",
+    "text": "The problem\nSAE Aero Design rewards the payload an aircraft carries, but the aircraft has to leave the ground within 100 ft, run on a single motor on a 750 W power limiter, and stay under the FAA’s 55 lb gross weight. With power fixed, takeoff distance comes down to how much thrust the propulsion system can produce from a standstill to liftoff speed (about 25 ft/s), so the motor and propeller choice determines how much payload the whole aircraft can carry."
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#my-role",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#my-role",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "My role",
+    "text": "My role\nI was Propulsion Lead for a 4-person subteam, one of six subsystems in a 30-member club. I:\n\nBuilt the motor/propeller selection process and the root-solver that finds the operating point at the 750 W limit.\nRan the elimination from 100+ candidates down to about 10 and handed them to the Performance subteam, whose takeoff and scoring models chose the overall aircraft size.\nOrganized the wind-tunnel tests used to validate our model and check the power limiter.\nRan twice-weekly 3-hour subteam meetings and worked with the five other subsystem leads and the club president and VP to resolve integration issues."
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#what-we-did",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#what-we-did",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "What we did",
+    "text": "What we did\n1. Model every combination. We paired propellers from APC’s performance database with motors from MotoCalc, assuming a 6S battery and no speed-controller losses. For each pair, a first-order DC motor model (Drela) was matched to APC’s propeller data at equal torque and RPM. The 750 W limiter was modeled with a bisection root-solver that finds the motor voltage at which electrical power reaches the limit. The output is a thrust-versus-airspeed curve for each combination. We only considered propellers at least 17 in. in diameter with a pitch/diameter ratio below 0.5, which favors static thrust.\n2. Screen in stages. The best combination isn’t simply the one with the highest static thrust, because some propellers lose thrust quickly as airspeed rises. So we filtered in stages:\n\n\n\nSelection flowchart. Top: every combination is checked for a takeoff under 100 ft and stored. Bottom: stored candidates must have motor and propeller efficiency peaks at about the same airspeed, competitive thrust, a full 750 W draw through takeoff, and high motor efficiency.\n\n\n3. Pick the pair. The T-Motor AT5230A (200 KV) with an APC 24x12E propeller came out on top. We picked T-Motor for reliability across earlier seasons and APC for its published performance data, which our model relies on. We chose a single tractor (front-mounted) layout over a pusher for its higher propulsive efficiency and less slipstream interference with the tail.\n\n\n\nPredicted thrust (green) against drag plus rolling friction (orange) for the chosen pair. Thrust stays near 9 lbf through the takeoff roll. The jump at 25.4 ft/s is the 15° rotation at liftoff.\n\n\n4. Verify in the wind tunnel. We mounted the motor on a stand at the outlet of Cal Poly’s Low-Speed Wind Tunnel and recorded thrust and torque with a Tyto Robotics 1780 dynamometer (RCBenchmark software) across a range of windspeeds. The battery, power limiter, dynamometer and speed controller were wired in series, so the same test also confirmed that the power limiter worked.\n\n\n\n\n\n\nTest stand at the outlet of Cal Poly’s Low-Speed Wind Tunnel: motor and propeller on the dynamometer, speed controller on the mast, 6S 4500 mAh battery in front.\n\n\n\n\n\n\n\nPrototype in flight (photo from the design report cover).\n\n\n\n\n\n5. Fly it. Flight tests were the final check of the propulsion system on the aircraft.\n\n  \n    \n  \n  Prototype flight test. If the player doesn't load, watch it on Google Drive."
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#results-and-limits",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#results-and-limits",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "Results and limits",
+    "text": "Results and limits\nThe model matched the tunnel data within 10%, and closely from 25 to 40 ft/s, which covers liftoff speed. With that check, we committed to the AT5230A + 24x12E. Using our thrust curve, the Performance subteam’s takeoff model predicted liftoff in 95.9 ft at 25.4 ft/s with 35.6 lb of payload. At competition, the aircraft placed 6th of 33 teams internationally and 2nd in the US, and the design report scored 93%.\n\n\n\nMeasured thrust at maximum power draw on two test days (triangles) against the model (line). The low-speed scatter comes from uneven flow at the tunnel outlet.\n\n\nThe test setup and the model both had limits:\n\nNon-uniform tunnel flow. The outlet flow was faster at the edges than in the center, and our large propellers reached into that uneven region. That likely explains most of the disagreement below 25 ft/s.\nValidated on a different propeller. The tunnel tests used an APC 22x10E, so they validated the model, not the final 24x12E directly. Flight testing covered the final pair.\nSimplified motor model. The model ignores magnetic lag, motor air resistance, resistive heating and speed-controller losses. The 10% margin absorbs these losses, but it doesn’t measure them separately."
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#reflection",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#reflection",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "Reflection",
+    "text": "Reflection\nOn the technical side, this project taught me to trust a simple model only after testing it. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.\n\n  ← All projects"
   },
   {
     "objectID": "research.html",
@@ -33,6 +68,13 @@
     "title": "Research",
     "section": "",
     "text": "Coming soon."
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCal Poly DBF (Design Build Fly) Propulsion Team Lead\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\n\n\n\nAerospace\n\nPropulsion\n\nCompetition\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
