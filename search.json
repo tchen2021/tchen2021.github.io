@@ -2,9 +2,23 @@
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "About",
+    "title": "Tyson Chen",
     "section": "",
-    "text": "About this site"
+    "text": "I earned my B.S. in Aerospace Engineering from California Polytechnic State University, San Luis Obispo, and am now pursuing an M.S. in AI Engineering – Mechanical Engineering at Carnegie Mellon University. As a future machine learning engineer, I aim to combine my engineering foundation with machine learning to make complex systems more optimized, reliable, and automated.\nI am currently a Master’s Student Researcher in the Visual Design and Engineering Lab, advised by Dr. Levent Kara, researching generative manufacturing methods that couple engineering specifications, manufacturing constraints, and supply-chain considerations with AI-tool orchestration.\nI am seeking positions in Machine Learning, Data Engineering, Computer Vision & Autonomy, and Manufacturing & Industrial Automation."
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "Tyson Chen",
+    "section": "Education",
+    "text": "Education\nCarnegie Mellon University, Pittsburgh, PA\nM.S. in AI Engineering – Mechanical Engineering · expected December 2027\nCalifornia Polytechnic State University, San Luis Obispo, CA\nB.S. in Aerospace Engineering · June 2025"
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "Tyson Chen",
+    "section": "Contact",
+    "text": "Contact\nSend me a message about roles, research, or projects and I’ll reply by email.\n\n  \n    Name\n    \n  \n  \n    Email\n    \n  \n  \n    Message\n    \n  \n   \n  Send message"
   },
   {
     "objectID": "projects/index.html",

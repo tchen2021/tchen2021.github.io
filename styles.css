@@ -1,1 +1,5 @@
 /* css styles */
+
+.contact-form {
+  max-width: 36rem; /* keep the form a readable width on wide screens */
+}
