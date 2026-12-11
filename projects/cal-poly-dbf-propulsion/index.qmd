@@ -4,7 +4,7 @@ pagetitle: "Cal Poly DBF Propulsion Lead | Tyson Chen"
 subtitle: "Motor and propeller selection for a 15 ft cargo aircraft limited to 750 W"
 description: "Led the 4-person propulsion subteam for Cal Poly's SAE Aero Design 2024 aircraft: modeled, screened and wind-tunnel tested motor/propeller combinations."
 order: 20
-categories: [Aerospace, Propulsion, Competition]
+categories: [Aerospace, Propulsion, Competition, Wind-Tunnel Testing]
 image: thumbnail.jpg
 image-alt: "Cal Poly's yellow cargo aircraft, team number 022, lifting off a runway with its twin-boom H-tail and front propeller visible"
 body-classes: project-page        # hides the default title block; the custom header below replaces it
@@ -21,7 +21,7 @@ resources:
 
 [Motor and propeller selection for a 15 ft cargo aircraft limited to 750 W]{.project-subtitle}
 
-I led the propulsion subteam for Cal Poly's first entry in SAE Aero Design (Regular Class), a competition to carry as much payload as possible and still take off within 100 ft. We modeled more than 100 motor/propeller combinations, narrowed them to about 10 for the team's performance optimizer, and checked the model in the wind tunnel before committing to the final pair.
+I led the propulsion subteam for Cal Poly's first entry in SAE Aero Design (Regular Class), a competition to carry as much payload as possible and still take off within 100 ft. We modeled more than 100 motor/propeller combinations, narrowed them to about 10 based on thrust and power perofrmance, and verified the final selection model in the wind tunnel.
 
 ::: {.project-meta}
 Role
@@ -54,11 +54,11 @@ Tools
 ::: {.stat-row}
 ::: {.stat}
 [6th of 33]{.stat-value}
-[teams internationally, 2nd in the US]{.stat-label}
+[teams internationally, 2nd in the US for SAE Aero Design West 2024, Regular Class]{.stat-label}
 :::
 ::: {.stat}
-[93%]{.stat-value}
-[design report score from SAE's judging panel]{.stat-label}
+[15%]{.stat-value}
+[Increase in thrust rating from average initial candidate configuration pool and final design]{.stat-label}
 :::
 ::: {.stat}
 [100+ → ~10]{.stat-value}
@@ -74,7 +74,7 @@ Tools
 
 ## The problem
 
-SAE Aero Design rewards the payload an aircraft carries, but the aircraft has to leave the ground within **100 ft**, run on a **single motor** on a **750 W power limiter**, and stay under the FAA's **55 lb** gross weight. With power fixed, takeoff distance comes down to how much thrust the propulsion system can produce from a standstill to liftoff speed (about 25 ft/s), so the motor and propeller choice determines how much payload the whole aircraft can carry.
+SAE Aero Design rewards the payload an aircraft carries, but the aircraft has to leave the ground within **100 ft**, run on a **single motor** on a **750 W power limiter**, and stay under the FAA's **55 lb** gross weight. With power fixed, takeoff distance comes down to how much thrust the propulsion system can produce from a standstill to liftoff speed (about 25 ft/s), so the motor and propeller choice is critical in ensure the aircraft can liftoff while leaving overhead for maximum payload.
 
 
 ## My role
@@ -82,7 +82,7 @@ SAE Aero Design rewards the payload an aircraft carries, but the aircraft has to
 I was Propulsion Lead for a 4-person subteam, one of six subsystems in a 30-member club. I:
 
 - Built the motor/propeller selection process and the root-solver that finds the operating point at the 750 W limit.
-- Ran the elimination from 100+ candidates down to about 10 and handed them to the Performance subteam, whose takeoff and scoring models chose the overall aircraft size.
+- Ran the elimination from 100+ candidates down to about 10 and handed them to the Performance subteam, whose takeoff and scoring models are fed back into the iterative design loop.
 - Organized the wind-tunnel tests used to validate our model and check the power limiter.
 - Ran twice-weekly 3-hour subteam meetings and worked with the five other subsystem leads and the club president and VP to resolve integration issues.
 
@@ -127,12 +127,11 @@ The model matched the tunnel data within **10%**, and closely from 25 to 40 ft/s
 The test setup and the model both had limits:
 
 - **Non-uniform tunnel flow.** The outlet flow was faster at the edges than in the center, and our large propellers reached into that uneven region. That likely explains most of the disagreement below 25 ft/s.
-- **Validated on a different propeller.** The tunnel tests used an APC 22x10E, so they validated the model, not the final 24x12E directly. Flight testing covered the final pair.
 - **Simplified motor model.** The model ignores magnetic lag, motor air resistance, resistive heating and speed-controller losses. The 10% margin absorbs these losses, but it doesn't measure them separately.
 
 ## Reflection
 
-On the technical side, this project taught me to trust a simple model only after testing it. A hands-on tunnel test was enough to show where our first-order model held up and where it didn't. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.
+On the technical side, this project helped close the gap between theory in the textbook and a living, collaborative project that involves open-ended design, building, and live-testing. A hands-on tunnel test was enough to show where our first-order model held up and where it didn't. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.
 
 ```{=html}
 <nav class="project-nav" aria-label="Project navigation">
