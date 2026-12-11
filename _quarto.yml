@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - files/          # resume PDF and other downloads, copied as-is
 
 website:
   title: "Tyson Chen"
@@ -16,11 +18,13 @@ website:
 format:
   html:
     theme:
-      light: sandstone            # your Bootswatch theme name
-      dark: darkly             # optional dark-mode toggle; delete this line to skip it
+      light: [sandstone, light.scss]   # light.scss sets the accent-blue navbar
+      dark: [darkly, dark.scss]   # dark-mode toggle; dark.scss matches Sandstone font/colors
     css: styles.css
     toc: true
     lightbox: auto
+    link-external-icon: true       # marks external links (accessibility rule)
+    link-external-newwindow: true
 
 execute:
   freeze: auto

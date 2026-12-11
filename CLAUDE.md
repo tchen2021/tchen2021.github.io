@@ -1,0 +1,107 @@
+# Portfolio website — project context
+
+Personal engineering portfolio for Tyson Chen (CMU MS AI Engineering, ME track; aerospace BS undergrad), used for job search and networking.
+Content focus: current AI/ML work first, undergrad aerospace projects second, plus research and (later) publications.
+Audience: recruiters and hiring managers (skim for problem, role, results) and engineers (check notebooks and code).
+
+## Stack
+- Quarto website project (`project: type: website`); content in `.qmd` and `.ipynb`
+- Python via conda env `portfolio-site` (jupyter, matplotlib, pandas, numpy); activate before running Quarto
+- Editor: VS Code on macOS; git via GitHub Desktop
+- Theme: `[sandstone, light.scss]` (light) + `[darkly, dark.scss]` (dark); both navbars use accent blue `#325d88`; `dark.scss` matches font (Roboto), warm background and accent to Sandstone
+
+## Deploy (Method A)
+- `main` = source files; `gh-pages` = built site
+- Publish with `quarto publish gh-pages` from the terminal (not GitHub Desktop)
+- GitHub Settings > Pages must serve `gh-pages` / root
+- `.gitignore`: `/.quarto/`, `**/*.quarto_ipynb`, `/_site/`, `.DS_Store`
+- `execute: freeze: auto`; notebooks are saved with outputs and not re-run by Quarto
+
+## Design and content standards
+Sources: the CMU "Online Portfolios: From Construction to Presentation" guideline, plus the "not stock" design rules agreed in planning. Check every change against these.
+
+### Overall principles
+- Simplicity and clarity first; take only calculated creative risks. No animations, particles, parallax or other effects.
+- Consistency across the whole site: same typefaces, font styles, colors and image treatment on every page.
+- Balance text and visuals; this is an engineering portfolio, so results, plots and hardware photos carry weight.
+- Nothing left from the Quarto scaffold or template defaults (placeholder text, default footer, "Welcome to my website").
+
+### Navigation (CMU)
+- Fixed (pinned) top navbar with 2–3 items only: Projects, Research, About. Deeper content goes on sub-pages or dropdowns.
+- Work (Projects): 1 click, in the navbar and on the home page.
+- Return to Home: 1 click, kept separate from the menu items (the site title/logo on the left).
+- About: 1 click, in the navbar.
+- Contact: 1–2 clicks, via a submission form (e.g. Formspree); no phone number or email address shown.
+- Important content is reachable in at most 1–2 clicks. Test every link and nav item before publishing.
+
+### Landing page
+- It's the first impression, so it should be easy to understand, with the pinned navbar and clear navigation.
+- Name plus one strong positioning line (the aerospace-to-AI/ML story), not a generic greeting.
+- 2–3 featured projects with thumbnails, linking into the projects listing.
+
+### About / resume page (CMU)
+- Present, past and what Tyson is looking for next.
+- Link to the current resume PDF (`files/`).
+- Professional headshot.
+- Contact form lives here or is linked from here.
+
+### Project / case-study pages (CMU)
+- Include only projects that show ability and are relevant to target roles. Order them strongest first (AI/ML before aerospace).
+- Use the same format on every project and clearly label academic projects (listing `categories`, e.g. `Academic`, `Research`, `AI/ML`, `Aerospace`).
+- Sections, in order: Problem/Purpose, My Role, Approach & Tools, Results/Outcome, Reflection.
+- Tell the story with a focus on Tyson's individual contribution: process, decisions, limitations and challenges, deliverables and outcome. In team projects, say who did what.
+- Name the technical tools, methods and frameworks used.
+- Reflection: what was learned and ideas for future work.
+- Notebooks are supporting detail below the summary. Use `code-fold: true` so results show first.
+- Use only high-quality images that directly show the work.
+
+### Visual identity (not stock)
+- One accent color (Sandstone blue `#325D88`, lightened in dark mode), used consistently for links, buttons, navbar and plots.
+- Shared Matplotlib style matched to the site palette, applied in every notebook so figures look consistent.
+- Project thumbnails: all 16:9, with a similar treatment (key result plot or clean render on a plain background).
+- Typography: Roboto throughout. Any heading-font or size tweaks go in SCSS and apply site-wide.
+- Real photos: headshot, plus aerospace build and test photos.
+- Finishing details: favicon (simple monogram), custom footer with links, `open-graph: true` for link previews.
+
+### Accessibility (CMU)
+- Alt text or a descriptive caption on every image.
+- Readable color contrast in both light and dark modes (check with the WebAIM contrast checker).
+- Descriptive link text (no "click here"). External links are clearly external.
+- Works well on mobile. Embedded PDFs always have a download link.
+
+### Promotion (CMU)
+- Once live, the site link goes on the resume, LinkedIn profile and online applications.
+
+## Page-type specifics
+- Aerospace pages: PDF reports (iframe + download link) and photo grids (lightbox)
+- Videos: unlisted YouTube/Vimeo preferred (`{{< video >}}`); Google Drive `/preview` or Box embed iframe as a fallback
+- Later: Shinylive or Hugging Face Space demo, publications listing from YAML
+
+## Folder conventions
+- One folder per project under `projects/<lowercase-hyphen-name>/` with `index.qmd`, notebooks, `thumbnail.png`
+- `projects/index.qmd` is a grid listing with categories
+- Shared files in `files/` (resume PDF) and `images/`
+
+## Pre-publish checklist
+- All navbar and in-page links work; Home, Projects and About are each 1 click away
+- Every image has alt text or a caption
+- No secrets, API keys, tokens or private paths in notebook outputs
+- No file over 100 MB; large PDFs are compressed and videos hosted externally
+- Readable on a phone and in both light and dark modes
+- Resume PDF is the current version; no leftover scaffold text
+
+## Coding style
+- snake_case
+- Succinct docstrings
+- Comments at the end of the code line, explaining less-than-trivial parts
+
+## Status
+- [x] Existing user-site repo reused; old site backed up on branch `old-site`
+- [x] Quarto scaffold committed to `main`
+- [x] Sandstone/darkly theme + navbar in `_quarto.yml`, `dark.scss`, placeholder pages
+- [x] First `quarto publish gh-pages` + Pages source set to `gh-pages`
+- [x] About page (bio, headshot, resume PDF, contact form)
+- [ ] Landing page (positioning line, featured projects)
+- [ ] Project listing + first AI/ML and aerospace project pages
+- [ ] Visual identity: shared Matplotlib style, 16:9 thumbnails, favicon, footer, open-graph
+- [ ] Run pre-publish checklist; add site link to resume and LinkedIn
