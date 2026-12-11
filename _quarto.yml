@@ -4,18 +4,23 @@ project:
 website:
   title: "Tyson Chen"
   navbar:
+    pinned: true               # fixed menu bar
     left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
+      - text: "Projects"
+        href: projects/index.qmd
+      - text: "Research"
+        href: research.qmd
+      - text: "About"
+        href: about.qmd
 
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      light: sandstone            # your Bootswatch theme name
+      dark: darkly             # optional dark-mode toggle; delete this line to skip it
     css: styles.css
     toc: true
+    lightbox: auto
 
-
-
+execute:
+  freeze: auto
