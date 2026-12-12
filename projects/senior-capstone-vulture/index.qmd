@@ -1,0 +1,152 @@
+---
+title: "Vulture: Senior Aircraft Design Capstone"
+pagetitle: "Vulture Aircraft Design Capstone | Tyson Chen"
+subtitle: "A cost-effective, multirole tactical aircraft for training, light attack, and armed reconnaissance"
+description: "Led aerodynamic design for a conceptual light tactical aircraft over a three-quarter senior capstone: drag build-up, airfoil and wing/tail geometry, and flap selection."
+order: 10
+categories: [Aerospace, Aerodynamics, Aircraft Design, Academic]
+image: thumbnail.jpg
+image-alt: "Rendered gray two-seat turboprop aircraft with underwing stores flying above clouds, with the title The Vulture and the team members' names"
+body-classes: project-page        # hides the default title block; the custom header below replaces it
+toc: true
+toc-location: left
+toc-title: "On this page"
+resources:
+  - files/*.pdf
+---
+
+::: {.project-header}
+
+[Cal Poly San Luis Obispo · 2024–2025]{.project-eyebrow}
+
+# Vulture: Senior Aircraft Design Capstone {.project-title .unnumbered .unlisted}
+
+[A cost-effective, multirole tactical aircraft for training, light attack, and armed reconnaissance]{.project-subtitle}
+
+How can a group of college students break into the $3.2B global market for multirole light-tactical aircraft with a design that competes on both performance and price? By using the latest technologies and designing from the ground up. For our senior aircraft design capstone, the seven of us, as the mock company Wraith Aerospace, spent three quarters working through the conceptual aircraft design cycle to create a brand-new aircraft, the Vulture, that (on paper) carves out its own position in this small but competitive market. Throughout the year we presented our design to industry and military experts, and their feedback pushed us to give it everything we had.
+
+::: {.project-meta}
+Role
+: Lead Designer, aerodynamics and drag analysis
+
+Team
+: Michael Chen, David Harris, Connor Johnston, Roman Niemiec, Jacob Quiray, Oliver Real Villa (as Wraith Aerospace)
+
+Timeline
+: September 2024 – June 2025 · three quarters
+
+Tools
+: MATLAB · Python · SolidWorks · Autodesk Maya
+:::
+
+[<i class="bi bi-github"></i> GitHub repository](https://github.com/tchen2021/443_design_problem){.repo-button}
+[<i class="bi bi-globe"></i> Wraith Aerospace website](https://eagleeyeaerodg5.wixsite.com/wraith-aerospace){.repo-button}
+
+::: {.project-docs}
+**Design Review** (final symposium slides, 53 pages)\
+[Read in browser](files/vulture-design-review.pdf){target="_blank" rel="noopener"} · [Download PDF](files/vulture-design-review.pdf){download=""}
+
+```{=html}
+<details class="pdf-preview">
+  <summary>Preview the slides here</summary>
+  <iframe src="files/vulture-design-review.pdf" title="Vulture design review slides (PDF)" loading="lazy"></iframe>
+</details>
+```
+
+**Product Brochure** (12 pages)\
+[Read in browser](files/vulture-product-brochure.pdf){target="_blank" rel="noopener"} · [Download PDF](files/vulture-product-brochure.pdf){download=""}
+
+```{=html}
+<details class="pdf-preview">
+  <summary>Preview the brochure here</summary>
+  <iframe src="files/vulture-product-brochure.pdf" title="Vulture product brochure (PDF)" loading="lazy"></iframe>
+</details>
+```
+:::
+
+:::
+
+::: {.stat-row}
+::: {.stat}
+[18]{.stat-value}
+[reference aircraft benchmarked]{.stat-label}
+:::
+::: {.stat}
+[~20%]{.stat-value}
+[improvement in cruise lift-to-drag ratio]{.stat-label}
+:::
+::: {.stat}
+[13.9]{.stat-value}
+[clean cruise L/D]{.stat-label}
+:::
+::: {.stat}
+[2.2]{.stat-value}
+[landing C<sub>L,max</sub> with single-slotted Fowler flaps]{.stat-label}
+:::
+:::
+
+![](images/cover.jpg){fig-alt="Two rendered gray turboprop aircraft with underwing stores flying above clouds, beside the title The Vulture (LTA, COIN, CAS) and the names of the seven team members"}
+
+## The problem
+
+As of May 2025, border and regional conflicts have been increasing around the world, which drives demand for a multirole, light-tactical aircraft from countries looking for a cost-effective way to train pilots and help secure their borders. We were given a design problem, called a Request for Proposal, whose primary (but not only) requirements were:
+
+- 300 nm range with a full combat load
+- 4-hour loiter capability
+- Cruise speed of at least 280 KTAS
+- Operational ceiling of at least 25,000 ft
+- 3,500 lb armament capacity
+- $200M development budget
+- Rugged, with short takeoff and landing capability
+
+## My role
+
+I led the aerodynamic design on a team of seven:
+
+- Built parametric MATLAB tools, including a library for the aircraft drag build-up, using Roskam's equations and the Breguet range equation.
+- Selected the airfoil, refined the wing and tail geometry, and chose the high-lift flaps.
+- Fed aerodynamic results into my teammates' sizing, weight, and performance loops, and took their results back into mine.
+- Created Autodesk Maya renders from our engineering drawings for presentations and the project brochure.
+- Co-presented quarterly to 10–20 industry professionals at General Atomics HQ, Edwards Air Force Base, and Cal Poly aerospace alumni.
+
+## What we did
+
+Starting from scratch with a challenging and sometimes conflicting set of requirements, we first ran a competitive analysis, benchmarking 18 reference aircraft within and adjacent to the market for their configuration, geometry, aerodynamics, and mission performance. We drew up an initial mission profile for reconnaissance plus weapons delivery and began initial sizing. Weighing cost constraints against the performance of competitors with different propulsion types, engine counts, wing and tail configurations, and landing gear, we chose a turboprop, two-seat aircraft with tricycle landing gear. That was the work of the first of three quarters.
+
+![Three-view drawing (dimensions in ft) and render of the final configuration. Slide by teammate Connor Johnston.](images/three_view.png){fig-alt="Top, front and side views of a low-wing, two-seat turboprop with a 39.5 ft wingspan, 35.3 ft length and 6.7 ft height, a pilot silhouette for scale, and a 3D render of the gray aircraft"}
+
+Aircraft design is a highly iterative, heuristic process. It starts wide, with aircraft sizing and configuration, and narrows over time to finer subsystems: weight and balance, packaging, the fuel system, stability and control, cost, and performance. We spent the remaining two quarters on these subsystems.
+
+![The aircraft design spiral: each pass narrows from conceptual through preliminary to detail design, revisiting every discipline. [Source](https://api.semanticscholar.org/CorpusID:46257122).](images/design_spiral.png){width="70%" fig-alt="Spiral diagram with concentric rings labeled conceptual, preliminary and detail design, crossed by spokes for aerodynamics, structures and materials, propulsion, systems and equipment, weights, performance, stability and control, operating economics and noise"}
+
+### Aerodynamic design
+
+My MATLAB library calculated the lift and drag contributions of every external surface and component of the aircraft. Its results fed into my teammates' design loops and theirs into mine, and I kept refining the airfoil selection and wing and tail geometry to meet and exceed the cruise and takeoff/landing requirements. For high lift, I drew on flap design and experimental literature to select single-slotted Fowler flaps, which balanced a good lift-coefficient increment against cost and operational reliability.
+
+![Structure of the drag build-up: component drag (wing, fuselage, tail, nacelles, landing gear, antennas), the EO/IR sensor and hardpoints, interference terms, and flap sizing all sum to total drag.](images/drag_buildup_components.png){fig-alt="Tree diagram: Total Drag at the top, fed by Components, EO/IR Sensor plus Hardpoints, Interference and Flap Sizing. Components groups nacelles, landing gear, antennas, wing, fuselage and tail. Interference groups wing-fuselage, wing-nacelle, tail-fuselage and air intake."}
+
+![Drag polar for the clean and dirty (stores-on) aircraft, with cruise and loiter points marked, and the flapped takeoff and landing lines. Right: the single-slotted Fowler flap sizing (target C~L~ = 2.2, flap span 75%, flap chord 22%).](images/drag_polar.png){fig-alt="Lift coefficient versus drag coefficient. Clean curve marks cruise L/D 13.9 and loiter L/D 12.4; dirty curve marks cruise L/D 11.2 and loiter L/D 9.7. Dashed lines show takeoff CLmax 1.95 at 20 degrees flap and landing CLmax 2.2 at 30 degrees flap. A side panel lists target CL 2.2, bf/b 0.75, cf/c 0.22, delta CD 0.026 next to a wing render with the flap highlighted."}
+
+## Results and limits
+
+The Vulture met every requirement in the design problem, though not all at once. It couldn't carry the full 3,500 lb payload and loiter for 4 hours on the same mission, but it achieved each one on a separate mission profile. We accepted this compromise because real operations would rarely demand both: an attack mission that needs a full payload wouldn't keep the aircraft in the air that long, and a reconnaissance mission wouldn't fly it fully armed.
+
+![Vulture compared with the AT-6 Wolverine, A-29 Super Tucano and Sky Warden on cruise speed, loiter, payload and unit price. Slide by teammate Connor Johnston.](images/competitor_comparison.png){fig-alt="Three radar charts comparing Vulture (red) with AT-6 Wolverine, Super Tucano and Sky Warden (black) on cruise speed, unit price, payload and loiter. Vulture is larger than the Super Tucano on all four axes and than the AT-6 on all but cruise speed; the Sky Warden exceeds Vulture on payload and loiter."}
+
+The Vulture beats its primary competitors, the A-29 Super Tucano and the AT-6 Wolverine, on unit price, cruise speed, loiter time, and payload capacity, with one exception: the AT-6 slightly edges it out on cruise speed. The Sky Warden beats the Vulture on payload and loiter time by a significant margin. We see that as a difference in design philosophy rather than a failure: we positioned the Vulture as a more versatile, light-attack aircraft with much higher cruise speed, a different niche from the one the Sky Warden fills.
+
+Because this was a senior capstone with a fixed timeline, we couldn't build a prototype and verify its performance, aerodynamic or otherwise, in practice.
+
+## Reflection
+
+I learned how to approach a deep, open-ended design problem in a team environment: taking ownership of a critical subsystem, finding the resources to implement a solution, and refining it with team feedback. I also learned how to communicate my design to industry professionals.
+
+In future work, I would like to integrate the separate workflows my team built into one cohesive package, and to use mathematically rigorous optimization solvers that treat the whole design problem as one large optimization problem.
+
+```{=html}
+<nav class="project-nav" aria-label="Project navigation">
+  <span class="nav-prev"></span>
+  <a class="nav-all" href="../index.html">All projects</a>
+  <a class="nav-next" href="../cal-poly-dbf-propulsion/index.html">Next: Cal Poly DBF Propulsion →</a>
+</nav>
+```

@@ -56,7 +56,10 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
   - Related documents: "Read in browser" + "Download PDF" links and a collapsible iframe preview
   - Key-result stat tiles, then a hero image
   - Sections, in order: The problem, My role, What we did, Results and limits, Reflection
-  - Bottom: previous/next project links plus "All projects"
+  - Floating table of contents on the left (`toc: true`, `toc-location: left`, `toc-title: "On this page"`)
+  - Optional compact repo button in the header: `[<i class="bi bi-github"></i> GitHub](url){.repo-button}` (half-height style in `styles.css`)
+  - Bottom: three-slot nav (`.nav-prev` | `.nav-all` | `.nav-next`); update neighbours' links when adding or reordering projects
+  - Slide images: trim white borders and drop slide chrome (header bar, logo/name footer); credit teammates' slides in the caption
 - Tools live in the header meta box rather than a separate section, so readers see them right away.
 - Listing order uses an `order:` field in each project (lower = first); listing shows image, title, subtitle, categories.
 - Tell the story with a focus on Tyson's individual contribution: process, decisions, limitations and challenges, deliverables and outcome. In team projects, say who did what.
@@ -100,6 +103,13 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 - Readable on a phone and in both light and dark modes
 - Resume PDF is the current version; no leftover scaffold text
 
+## Working with Tyson
+- Tyson writes the project text. Keep his voice and content; edit only for clarity, grammar and consistency.
+- After every edit to his writing, list each change (original → new) in the reply so he can review it.
+- Ask before inventing facts (tools, dates, credits, captions). If unsure, leave it out rather than guess.
+- Never publish personal contact details: no phone numbers on the site or in PDFs (resume shows email only). Check every page of a PDF before adding it.
+- Credit teammates' work (e.g. slides made by others) in captions.
+
 ## Coding style
 - snake_case
 - Succinct docstrings
@@ -115,3 +125,28 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 - [ ] Project listing + first AI/ML and aerospace project pages
 - [ ] Visual identity: shared Matplotlib style, 16:9 thumbnails, favicon, footer, open-graph
 - [ ] Run pre-publish checklist; add site link to resume and LinkedIn
+
+## Build log (what exists now; read before continuing)
+Last updated 2026-12-11. Live at https://tchen2021.github.io
+
+### Site-wide
+- `_quarto.yml`: pinned navbar; title "Tyson Chen" left; right: Projects, Research, About | Resume (`files/tyson-chen-resume.pdf`), Contact (`about.html#contact`), LinkedIn, GitHub icons. `link-external-icon` + `link-external-newwindow` on. `resources: files/`.
+- `light.scss`: Sandstone with accent-blue navbar and links (`#325d88`). `dark.scss`: darkly with Roboto, warm grays (bg `#24231f`, text `#e9e5dc`), single accent `#8fb3d9`, navbar padding/link sizes copied from Sandstone so the navbar height is identical in both modes (59.5px; was a bug).
+- `styles.css`: navbar quick-link divider; project page components (`.project-header`, `.project-eyebrow`, `.project-title`, `.project-subtitle`, `.project-meta`, `.project-docs` + `.pdf-preview`, `.stat-row`/`.stat`, `.repo-button`, `.video-embed`, `.project-nav`); `.project-page #title-block-header {display:none}`; white background behind plots in dark mode.
+- Links inside YAML/listing that point at an anchor must name the page (`about.html#contact`); a bare `#contact` gets rewritten to the home page.
+
+### Pages
+- `index.qmd`: still Quarto scaffold text → next task (Landing page).
+- `about.qmd`: trestles template, headshot `images/headshot.jpg` (resized, no metadata), bio (Tyson's text, grammar-edited), Education, Formspree contact form (`https://formspree.io/f/mzegezpo`, AJAX submit, honeypot `_gotcha`; tested working).
+- `files/tyson-chen-resume.pdf`: copy of Tyson's resume with the phone number redacted, 180° rotation flag cleared, PDF title "Tyson Chen – Resume". The original in OneDrive still has the phone number and the old wixsite link.
+- `research.qmd`: placeholder ("Coming soon.").
+- `projects/index.qmd`: grid listing, 2 columns, sorted by `order:`, fields image/title/subtitle/categories.
+
+### Projects (in listing order)
+1. `projects/senior-capstone-vulture/` (`order: 10`): Vulture senior aircraft design capstone, Cal Poly 2024–2025. Text from Tyson's Word doc `~/Downloads/project content – senior aircraft design.docx`. Repo + Wraith Aerospace website buttons; Design Review (53 pp) and Product Brochure (12 pp) PDFs in `files/`; slide images trimmed of slide chrome; hero image has no caption (Tyson's choice). Next → DBF.
+2. `projects/cal-poly-dbf-propulsion/` (`order: 20`): Cal Poly DBF propulsion lead, SAE Aero Design 2024. Text from the team technical design report (signature page removed from the public copy) and Tyson's edits. Takeoff photo = thumbnail/hero; tunnel test-stand photo grid; prototype flight video (Google Drive `/preview` iframe). Subteam member names intentionally omitted. Previous ← Vulture.
+- When adding a project: give it an `order:`, put AI/ML first (lower numbers), and update the neighbours' prev/next links.
+
+### Workflow notes
+- Render: `conda activate portfolio-site && quarto render`; check pages with headless Chrome screenshots (desktop 1280px and phone ~500px) before publishing.
+- Publish only after Tyson approves: commit to `main`, push, `quarto publish gh-pages --no-prompt`, then confirm the Pages build and key URLs return 200.

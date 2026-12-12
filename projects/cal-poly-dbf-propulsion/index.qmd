@@ -8,7 +8,9 @@ categories: [Aerospace, Propulsion, Competition, Wind-Tunnel Testing]
 image: thumbnail.jpg
 image-alt: "Cal Poly's yellow cargo aircraft, team number 022, lifting off a runway with its twin-boom H-tail and front propeller visible"
 body-classes: project-page        # hides the default title block; the custom header below replaces it
-toc: false
+toc: true
+toc-location: left
+toc-title: "On this page"
 resources:
   - files/*.pdf
 ---
@@ -135,6 +137,8 @@ On the technical side, this project helped close the gap between theory in the t
 
 ```{=html}
 <nav class="project-nav" aria-label="Project navigation">
-  <a href="../index.html">← All projects</a>
+  <a class="nav-prev" href="../senior-capstone-vulture/index.html">← Previous: Vulture Aircraft Design</a>
+  <a class="nav-all" href="../index.html">All projects</a>
+  <span class="nav-next"></span>
 </nav>
 ```
