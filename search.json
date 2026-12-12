@@ -60,7 +60,14 @@
     "href": "projects/cal-poly-dbf-propulsion/index.html#reflection",
     "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
     "section": "Reflection",
-    "text": "Reflection\nOn the technical side, this project helped close the gap between theory in the textbook and a living, collaborative project that involves open-ended design, building, and live-testing. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.\n\n  ← All projects"
+    "text": "Reflection\nOn the technical side, this project helped close the gap between theory in the textbook and a living, collaborative project that involves open-ended design, building, and live-testing. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.\n\n  ← Previous: Vulture Aircraft Design\n  All projects"
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVulture: Senior Aircraft Design Capstone\n\n\nA cost-effective, multirole tactical aircraft for training, light attack, and armed reconnaissance\n\n\n\nAerospace\n\nAerodynamics\n\nAircraft Design\n\nAcademic\n\n\n\n\n\n\n\n\n\n\n\n\n\nCal Poly DBF (Design Build Fly) Propulsion Team Lead\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\n\n\n\nAerospace\n\nPropulsion\n\nCompetition\n\nWind-Tunnel Testing\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "research.html",
@@ -70,11 +77,46 @@
     "text": "Coming soon."
   },
   {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
+    "objectID": "projects/senior-capstone-vulture/index.html",
+    "href": "projects/senior-capstone-vulture/index.html",
+    "title": "Vulture: Senior Aircraft Design Capstone",
     "section": "",
-    "text": "Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCal Poly DBF (Design Build Fly) Propulsion Team Lead\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\n\n\n\nAerospace\n\nPropulsion\n\nCompetition\n\nWind-Tunnel Testing\n\n\n\n\n\n\nNo matching items"
+    "text": "Cal Poly San Luis Obispo · 2024–2025\n\n\nA cost-effective, multirole tactical aircraft for training, light attack, and armed reconnaissance\nHow can a group of college students break into the $3.2B global market for multirole light-tactical aircraft with a design that competes on both performance and price? By using the latest technologies and designing from the ground up. For our senior aircraft design capstone, the seven of us, as the mock company Wraith Aerospace, spent three quarters working through the conceptual aircraft design cycle to create a brand-new aircraft, the Vulture, that (on paper) carves out its own position in this small but competitive market. Throughout the year we presented our design to industry and military experts, and their feedback pushed us to give it everything we had.\n\n\nRole\n\nLead Designer, aerodynamics and drag analysis\n\nTeam\n\nMichael Chen, David Harris, Connor Johnston, Roman Niemiec, Jacob Quiray, Oliver Real Villa (as Wraith Aerospace)\n\nTimeline\n\nSeptember 2024 – June 2025 · three quarters\n\nTools\n\nMATLAB · Python · SolidWorks · Autodesk Maya\n\n\n\n GitHub repository  Wraith Aerospace website\n\nDesign Review (final symposium slides, 53 pages)\nRead in browser · Download PDF\n\n  Preview the slides here\n  \n\nProduct Brochure (12 pages)\nRead in browser · Download PDF\n\n  Preview the brochure here"
+  },
+  {
+    "objectID": "projects/senior-capstone-vulture/index.html#the-problem",
+    "href": "projects/senior-capstone-vulture/index.html#the-problem",
+    "title": "Vulture: Senior Aircraft Design Capstone",
+    "section": "The problem",
+    "text": "The problem\nAs of May 2025, border and regional conflicts have been increasing around the world, which drives demand for a multirole, light-tactical aircraft from countries looking for a cost-effective way to train pilots and help secure their borders. We were given a design problem, called a Request for Proposal, whose primary (but not only) requirements were:\n\n300 nm range with a full combat load\n4-hour loiter capability\nCruise speed of at least 280 KTAS\nOperational ceiling of at least 25,000 ft\n3,500 lb armament capacity\n$200M development budget\nRugged, with short takeoff and landing capability"
+  },
+  {
+    "objectID": "projects/senior-capstone-vulture/index.html#my-role",
+    "href": "projects/senior-capstone-vulture/index.html#my-role",
+    "title": "Vulture: Senior Aircraft Design Capstone",
+    "section": "My role",
+    "text": "My role\nI led the aerodynamic design on a team of seven:\n\nBuilt parametric MATLAB tools, including a library for the aircraft drag build-up, using Roskam’s equations and the Breguet range equation.\nSelected the airfoil, refined the wing and tail geometry, and chose the high-lift flaps.\nFed aerodynamic results into my teammates’ sizing, weight, and performance loops, and took their results back into mine.\nCreated Autodesk Maya renders from our engineering drawings for presentations and the project brochure.\nCo-presented quarterly to 10–20 industry professionals at General Atomics HQ, Edwards Air Force Base, and Cal Poly aerospace alumni."
+  },
+  {
+    "objectID": "projects/senior-capstone-vulture/index.html#what-we-did",
+    "href": "projects/senior-capstone-vulture/index.html#what-we-did",
+    "title": "Vulture: Senior Aircraft Design Capstone",
+    "section": "What we did",
+    "text": "What we did\nStarting from scratch with a challenging and sometimes conflicting set of requirements, we first ran a competitive analysis, benchmarking 18 reference aircraft within and adjacent to the market for their configuration, geometry, aerodynamics, and mission performance. We drew up an initial mission profile for reconnaissance plus weapons delivery and began initial sizing. Weighing cost constraints against the performance of competitors with different propulsion types, engine counts, wing and tail configurations, and landing gear, we chose a turboprop, two-seat aircraft with tricycle landing gear. That was the work of the first of three quarters.\n\n\n\nThree-view drawing (dimensions in ft) and render of the final configuration. Slide by teammate Connor Johnston.\n\n\nAircraft design is a highly iterative, heuristic process. It starts wide, with aircraft sizing and configuration, and narrows over time to finer subsystems: weight and balance, packaging, the fuel system, stability and control, cost, and performance. We spent the remaining two quarters on these subsystems.\n\n\n\nThe aircraft design spiral: each pass narrows from conceptual through preliminary to detail design, revisiting every discipline. Source.\n\n\n\nAerodynamic design\nMy MATLAB library calculated the lift and drag contributions of every external surface and component of the aircraft. Its results fed into my teammates’ design loops and theirs into mine, and I kept refining the airfoil selection and wing and tail geometry to meet and exceed the cruise and takeoff/landing requirements. For high lift, I drew on flap design and experimental literature to select single-slotted Fowler flaps, which balanced a good lift-coefficient increment against cost and operational reliability.\n\n\n\nStructure of the drag build-up: component drag (wing, fuselage, tail, nacelles, landing gear, antennas), the EO/IR sensor and hardpoints, interference terms, and flap sizing all sum to total drag.\n\n\n\n\n\nDrag polar for the clean and dirty (stores-on) aircraft, with cruise and loiter points marked, and the flapped takeoff and landing lines. Right: the single-slotted Fowler flap sizing (target CL = 2.2, flap span 75%, flap chord 22%)."
+  },
+  {
+    "objectID": "projects/senior-capstone-vulture/index.html#results-and-limits",
+    "href": "projects/senior-capstone-vulture/index.html#results-and-limits",
+    "title": "Vulture: Senior Aircraft Design Capstone",
+    "section": "Results and limits",
+    "text": "Results and limits\nThe Vulture met every requirement in the design problem, though not all at once. It couldn’t carry the full 3,500 lb payload and loiter for 4 hours on the same mission, but it achieved each one on a separate mission profile. We accepted this compromise because real operations would rarely demand both: an attack mission that needs a full payload wouldn’t keep the aircraft in the air that long, and a reconnaissance mission wouldn’t fly it fully armed.\n\n\n\nVulture compared with the AT-6 Wolverine, A-29 Super Tucano and Sky Warden on cruise speed, loiter, payload and unit price. Slide by teammate Connor Johnston.\n\n\nThe Vulture beats its primary competitors, the A-29 Super Tucano and the AT-6 Wolverine, on unit price, cruise speed, loiter time, and payload capacity, with one exception: the AT-6 slightly edges it out on cruise speed. The Sky Warden beats the Vulture on payload and loiter time by a significant margin. We see that as a difference in design philosophy rather than a failure: we positioned the Vulture as a more versatile, light-attack aircraft with much higher cruise speed, a different niche from the one the Sky Warden fills.\nBecause this was a senior capstone with a fixed timeline, we couldn’t build a prototype and verify its performance, aerodynamic or otherwise, in practice."
+  },
+  {
+    "objectID": "projects/senior-capstone-vulture/index.html#reflection",
+    "href": "projects/senior-capstone-vulture/index.html#reflection",
+    "title": "Vulture: Senior Aircraft Design Capstone",
+    "section": "Reflection",
+    "text": "Reflection\nI learned how to approach a deep, open-ended design problem in a team environment: taking ownership of a critical subsystem, finding the resources to implement a solution, and refining it with team feedback. I also learned how to communicate my design to industry professionals.\nIn future work, I would like to integrate the separate workflows my team built into one cohesive package, and to use mathematically rigorous optimization solvers that treat the whole design problem as one large optimization problem.\n\n  \n  All projects\n  Next: Cal Poly DBF Propulsion →"
   },
   {
     "objectID": "index.html",
