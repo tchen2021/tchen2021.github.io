@@ -59,7 +59,7 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
   - Floating table of contents on the left (`toc: true`, `toc-location: left`, `toc-title: "On this page"`)
   - Optional compact repo button in the header: `[<i class="bi bi-github"></i> GitHub](url){.repo-button}` (half-height style in `styles.css`)
   - Bottom: three-slot nav (`.nav-prev` | `.nav-all` | `.nav-next`); update neighbours' links when adding or reordering projects
-  - Slide images: trim white borders and drop slide chrome (header bar, logo/name footer); credit teammates' slides in the caption
+  - Slide images: trim white borders and drop slide chrome (header bar, logo/name footer)
 - Tools live in the header meta box rather than a separate section, so readers see them right away.
 - Listing order uses an `order:` field in each project (lower = first); listing shows image, title, subtitle, categories.
 - Tell the story with a focus on Tyson's individual contribution: process, decisions, limitations and challenges, deliverables and outcome. In team projects, say who did what.
@@ -108,7 +108,6 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 - After every edit to his writing, list each change (original → new) in the reply so he can review it.
 - Ask before inventing facts (tools, dates, credits, captions). If unsure, leave it out rather than guess.
 - Never publish personal contact details: no phone numbers on the site or in PDFs (resume shows email only). Check every page of a PDF before adding it.
-- Credit teammates' work (e.g. slides made by others) in captions.
 
 ## Coding style
 - snake_case

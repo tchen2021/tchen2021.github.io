@@ -29,3 +29,11 @@ $navbar-padding-y: 0.5rem;          // Sandstone's value (darkly uses 1rem); kee
   font-size: 13px;
   line-height: 22px;
 }
+
+// Darkly leaves Bootstrap's light surface variables on :root; pin them to the warm dark palette
+:root {
+  --bs-tertiary-bg: #34332e;        // info boxes (~11:1 with body text)
+  --bs-secondary-bg: #3e3d38;
+  --bs-border-color: #57564f;       // tiles, document box, nav rule
+  --bs-secondary-color: rgba(233, 229, 220, 0.75);
+}
