@@ -192,3 +192,10 @@
 }
 .repo-button + .repo-button { margin-left: 0.4rem; }   /* space between adjacent header buttons */
 .project-docs details + p { margin-top: 0.9rem; }      /* separate stacked documents */
+
+/* Shared caption under a side-by-side image grid */
+.group-caption {
+  margin: -0.5rem 0 2rem;            /* tuck under the grid, space before the next heading */
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+}

@@ -60,14 +60,21 @@
     "href": "projects/cal-poly-dbf-propulsion/index.html#reflection",
     "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
     "section": "Reflection",
-    "text": "Reflection\nOn the technical side, this project helped close the gap between theory in the textbook and a living, collaborative project that involves open-ended design, building, and live-testing. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.\n\n  ← Previous: Vulture Aircraft Design\n  All projects"
+    "text": "Reflection\nOn the technical side, this project helped close the gap between theory in the textbook and a living, collaborative project that involves open-ended design, building, and live-testing. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.\n\n  ← Previous: Vulture Aircraft Design\n  All projects\n  Next: Flight Testing →"
   },
   {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
+    "objectID": "projects/cal-poly-flight-testing/index.html",
+    "href": "projects/cal-poly-flight-testing/index.html",
+    "title": "Flight Testing",
     "section": "",
-    "text": "Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVulture: Senior Aircraft Design Capstone\n\n\nA cost-effective, multirole tactical aircraft for training, light attack, and armed reconnaissance\n\n\n\nAerospace\n\nAerodynamics\n\nAircraft Design\n\nAcademic\n\n\n\n\n\n\n\n\n\n\n\n\n\nCal Poly DBF (Design Build Fly) Propulsion Team Lead\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\n\n\n\nAerospace\n\nPropulsion\n\nCompetition\n\nWind-Tunnel Testing\n\n\n\n\n\n\nNo matching items"
+    "text": "Cal Poly San Luis Obispo · 2025\n\n\nHands-on flight-testing experience for aircraft performance verification\nIn this flight-testing class at Cal Poly, I had the privilege of gaining firsthand experience in flight test engineering and operations, both from the control room and from the cockpit as a flight test engineer. I learned the theory and practical equations used to predict aircraft performance, including the neutral point (weight and balance), stall testing, glide ratio, pitot-static tube calibration, and drag polar extraction with PIW–VIW (power independent of weight – velocity independent of weight). I gained a deeper appreciation of the concepts by bringing the theory to life in real aircraft flight tests.\n\n\nTeam\n\nMichael Chen, David Harris, Justin Mills\n\nTools\n\nMATLAB · IADS\n\n\n\n\nFlight test reports (team reports, one per test)\n\nPitot-static position error correction, Cirrus SR22T (11 pages)\nRead in browser · Download PDF\nStall, RV-7A (15 pages)\nRead in browser · Download PDF\nPIW–VIW drag polar, RV-7A (17 pages)\nRead in browser · Download PDF\nNeutral point, RV-7A (17 pages)\nRead in browser · Download PDF\nClimb and glide performance, Cirrus SR22T (14 pages)\nRead in browser · Download PDF"
+  },
+  {
+    "objectID": "projects/cal-poly-flight-testing/index.html#what-i-learned",
+    "href": "projects/cal-poly-flight-testing/index.html#what-i-learned",
+    "title": "Flight Testing",
+    "section": "What I learned",
+    "text": "What I learned\nFrom this course I:\n\nTranslated textbook aircraft performance theory into real-world practical testing.\nCompiled flight test reports focused on succinct, efficient engineering communication.\nConducted live aircraft flight tests as a flight test engineer on the aircraft and from the control room, which sharpened my teamwork, communication and attention to detail, with zero tolerance for error, knowing that an operational error could be life-threatening.\n\n\n  \n    \n  \n  Recording of a live flight test. If the player doesn't load, watch it on Google Drive.\n\n\n\n\nThe control room during a test flight, tracking N459CP live on ADS-B Exchange.\n\n\n\n  ← Previous: Cal Poly DBF Propulsion\n  All projects"
   },
   {
     "objectID": "research.html",
@@ -75,6 +82,13 @@
     "title": "Research",
     "section": "",
     "text": "Coming soon."
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVulture: Senior Aircraft Design Capstone\n\n\nA cost-effective, multirole tactical aircraft for training, light attack, and armed reconnaissance\n\n\n\nAerospace\n\nAerodynamics\n\nAircraft Design\n\nAcademic\n\n\n\n\n\n\n\n\n\n\n\n\n\nCal Poly DBF (Design Build Fly) Propulsion Team Lead\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\n\n\n\nAerospace\n\nPropulsion\n\nCompetition\n\nWind-Tunnel Testing\n\n\n\n\n\n\n\n\n\n\n\n\n\nFlight Testing\n\n\nHands-on flight-testing experience for aircraft performance verification\n\n\n\nAerospace\n\nFlight Testing\n\nAcademic\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "projects/senior-capstone-vulture/index.html",
