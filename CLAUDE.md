@@ -129,7 +129,7 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 Last updated 2026-12-11. Live at https://tchen2021.github.io
 
 ### Site-wide
-- `_quarto.yml`: pinned navbar; title "Tyson Chen" left; right: Projects, Research, About | Resume (`files/tyson-chen-resume.pdf`), Contact (`about.html#contact`), LinkedIn, GitHub icons. `link-external-icon` + `link-external-newwindow` on. `resources: files/`.
+- `_quarto.yml`: favicon `images/favicon.png` (TC monogram, Roboto Bold #f8f5f0 on rounded #325d88 square, 192px); pinned navbar; title "Tyson Chen" left; right: Projects, Research, About | Resume (`files/tyson-chen-resume.pdf`), Contact (`about.html#contact`), LinkedIn, GitHub icons. `link-external-icon` + `link-external-newwindow` on. `resources: files/`.
 - `light.scss`: Sandstone with accent-blue navbar and links (`#325d88`). `dark.scss`: darkly with Roboto, warm grays (bg `#24231f`, text `#e9e5dc`), single accent `#8fb3d9`, navbar padding/link sizes copied from Sandstone so the navbar height is identical in both modes (59.5px; was a bug).
 - `styles.css`: navbar quick-link divider; project page components (`.project-header`, `.project-eyebrow`, `.project-title`, `.project-subtitle`, `.project-meta`, `.project-docs` + `.pdf-preview`, `.stat-row`/`.stat`, `.repo-button`, `.video-embed`, `.project-nav`); `.project-page #title-block-header {display:none}`; white background behind plots in dark mode.
 - Links inside YAML/listing that point at an anchor must name the page (`about.html#contact`); a bare `#contact` gets rewritten to the home page.
@@ -143,7 +143,8 @@ Last updated 2026-12-11. Live at https://tchen2021.github.io
 
 ### Projects (in listing order)
 1. `projects/senior-capstone-vulture/` (`order: 10`): Vulture senior aircraft design capstone, Cal Poly 2024–2025. Text from Tyson's Word doc `~/Downloads/project content – senior aircraft design.docx`. Repo + Wraith Aerospace website buttons; Design Review (53 pp) and Product Brochure (12 pp) PDFs in `files/`; slide images trimmed of slide chrome; hero image has no caption (Tyson's choice). Next → DBF.
-2. `projects/cal-poly-dbf-propulsion/` (`order: 20`): Cal Poly DBF propulsion lead, SAE Aero Design 2024. Text from the team technical design report (signature page removed from the public copy) and Tyson's edits. Takeoff photo = thumbnail/hero; tunnel test-stand photo grid; prototype flight video (Google Drive `/preview` iframe). Subteam member names intentionally omitted. Previous ← Vulture.
+2. `projects/cal-poly-dbf-propulsion/` (`order: 20`): Cal Poly DBF propulsion lead, SAE Aero Design 2024. Text from the team technical design report (signature page removed from the public copy) and Tyson's edits. Takeoff photo = thumbnail/hero; tunnel test-stand photo grid; prototype flight video (Google Drive `/preview` iframe). Subteam member names intentionally omitted. Previous ← Vulture; Next → Flight Testing.
+3. `projects/cal-poly-flight-testing/` (`order: 30`): Cal Poly flight-testing class, 2025. Exempt from the case-study section format (Tyson's choice): follows his `~/Downloads/portfolio flight test content.docx` (header blurb, Team/Tools, five reports, RV-7A + SR22T photo pair with a shared `.group-caption`, What I learned, Drive video, control-room photo); `toc: false`. Report PDFs in `files/`: confidentiality notice removed (notice-only page 2 deleted in reports 1–2, box redacted on covers of 3–5), titles set. Photos with no EXIF/GPS; classmate cropped out of the SR22T photo; username/password sticker blurred in the control-room photo (never publish the originals). Previous ← DBF.
 - When adding a project: give it an `order:`, put AI/ML first (lower numbers), and update the neighbours' prev/next links.
 
 ### Workflow notes

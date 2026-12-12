@@ -139,6 +139,6 @@ On the technical side, this project helped close the gap between theory in the t
 <nav class="project-nav" aria-label="Project navigation">
   <a class="nav-prev" href="../senior-capstone-vulture/index.html">← Previous: Vulture Aircraft Design</a>
   <a class="nav-all" href="../index.html">All projects</a>
-  <span class="nav-next"></span>
+  <a class="nav-next" href="../cal-poly-flight-testing/index.html">Next: Flight Testing →</a>
 </nav>
 ```

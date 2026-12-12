@@ -1,0 +1,85 @@
+---
+title: "Flight Testing"
+pagetitle: "Cal Poly Flight Testing | Tyson Chen"
+subtitle: "Hands-on flight-testing experience for aircraft performance verification"
+description: "Flight test engineering and operations from the control room and the cockpit in Cal Poly's flight-testing class: five flight test reports on two aircraft."
+order: 30
+categories: [Aerospace, Flight Testing, Academic]
+image: thumbnail.jpg
+image-alt: "Tyson seated in the open cockpit of Cal Poly's white Cirrus SR22T on the ramp, gull-wing door raised, hangars and hills behind"
+body-classes: project-page        # hides the default title block; the custom header below replaces it
+toc: false                        # one section only; follows Tyson's content outline, not the case-study format
+---
+
+::: {.project-header}
+
+[Cal Poly San Luis Obispo · 2025]{.project-eyebrow}
+
+# Flight Testing {.project-title .unnumbered .unlisted}
+
+[Hands-on flight-testing experience for aircraft performance verification]{.project-subtitle}
+
+In this flight-testing class at Cal Poly, I had the privilege of gaining firsthand experience in flight test engineering and operations, both from the control room and from the cockpit as a flight test engineer. I learned the theory and practical equations used to predict aircraft performance, including the neutral point (weight and balance), stall testing, glide ratio, pitot-static tube calibration, and drag polar extraction with PIW–VIW (power independent of weight – velocity independent of weight). I gained a deeper appreciation of the concepts by bringing the theory to life in real aircraft flight tests.
+
+::: {.project-meta}
+Team
+: Michael Chen, David Harris, Justin Mills
+
+Tools
+: MATLAB · IADS
+:::
+
+::: {.project-docs}
+**Flight test reports** (team reports, one per test)
+
+1. **Pitot-static position error correction**, Cirrus SR22T (11 pages)\
+   [Read in browser](files/1-pitot-static-position-error.pdf){target="_blank" rel="noopener"} · [Download PDF](files/1-pitot-static-position-error.pdf){download=""}
+2. **Stall**, RV-7A (15 pages)\
+   [Read in browser](files/2-rv7a-stall.pdf){target="_blank" rel="noopener"} · [Download PDF](files/2-rv7a-stall.pdf){download=""}
+3. **PIW–VIW drag polar**, RV-7A (17 pages)\
+   [Read in browser](files/3-rv7a-piw-viw-drag-polar.pdf){target="_blank" rel="noopener"} · [Download PDF](files/3-rv7a-piw-viw-drag-polar.pdf){download=""}
+4. **Neutral point**, RV-7A (17 pages)\
+   [Read in browser](files/4-rv7a-neutral-point.pdf){target="_blank" rel="noopener"} · [Download PDF](files/4-rv7a-neutral-point.pdf){download=""}
+5. **Climb and glide performance**, Cirrus SR22T (14 pages)\
+   [Read in browser](files/5-sr22t-climb-glide.pdf){target="_blank" rel="noopener"} · [Download PDF](files/5-sr22t-climb-glide.pdf){download=""}
+:::
+
+:::
+
+::: {layout-ncol=2 layout-valign="center"}
+![Van's RV-7A (N675CP)](images/rv7.jpg){fig-alt="White two-seat low-wing Van's RV-7A with tricycle gear and wheel fairings parked on the ramp in front of a beige hangar under a clear blue sky"}
+
+![Cirrus SR22T (N459CP)](images/sr22.jpg){fig-alt="White Cirrus SR22T on the ramp with its gull-wing door open, propeller and wing in the foreground, hangar behind"}
+:::
+
+::: {.group-caption}
+The two Cal Poly–owned aircraft we used to conduct the flight tests. Course instructors flew the aircraft, and we sat in as flight test engineers recording readings.
+:::
+
+## What I learned
+
+From this course I:
+
+- Translated textbook aircraft performance theory into real-world practical testing.
+- Compiled flight test reports focused on succinct, efficient engineering communication.
+- Conducted live aircraft flight tests as a flight test engineer on the aircraft and from the control room, which sharpened my teamwork, communication and attention to detail, with zero tolerance for error, knowing that an operational error could be life-threatening.
+
+```{=html}
+<figure class="video-embed">
+  <div class="ratio ratio-16x9">
+    <iframe src="https://drive.google.com/file/d/1R1Mz_flMWjS6jU4AexBPaID96hIjJ-J_/preview"
+            title="Recording of a live flight test" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <figcaption>Recording of a live flight test. If the player doesn't load, <a href="https://drive.google.com/file/d/1R1Mz_flMWjS6jU4AexBPaID96hIjJ-J_/view">watch it on Google Drive</a>.</figcaption>
+</figure>
+```
+
+![The control room during a test flight, tracking N459CP live on ADS-B Exchange.](images/control_room.jpg){fig-alt="Control room desk with a keyboard and rack-mounted radio equipment in front of a monitor showing the live ADS-B track of N459CP over San Luis Obispo County; other students work at stations in the background"}
+
+```{=html}
+<nav class="project-nav" aria-label="Project navigation">
+  <a class="nav-prev" href="../cal-poly-dbf-propulsion/index.html">← Previous: Cal Poly DBF Propulsion</a>
+  <a class="nav-all" href="../index.html">All projects</a>
+  <span class="nav-next"></span>
+</nav>
+```

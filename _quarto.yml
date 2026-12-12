@@ -5,6 +5,7 @@ project:
 
 website:
   title: "Tyson Chen"
+  favicon: images/favicon.png    # TC monogram, accent blue
   navbar:
     pinned: true               # fixed menu bar
     right:                     # site title stays left (Home); everything else on the right
