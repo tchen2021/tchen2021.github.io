@@ -52,6 +52,7 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 - Use the same format on every project and clearly label academic projects (listing `categories`, e.g. `Academic`, `Research`, `AI/ML`, `Aerospace`).
 - Page layout (modeled on nhindsbo.com/projects/refueling-satellite; template: `projects/cal-poly-dbf-propulsion/index.qmd`):
   - Header (`body-classes: project-page` hides Quarto's title block): eyebrow line "Place · years", title, large subtitle, 2–4 sentence summary
+  - Summary blurb is a high-level hook for non-technical readers (recruiters): open with the real-world problem and why the approach matters, then why the skills carry over to current techniques. No jargon or math in the blurb; technical explanation goes under "What I/we did".
   - Meta box right under the summary: Role, Team (collaborators/advisor), Timeline, Tools
   - Related documents: "Read in browser" + "Download PDF" links and a collapsible iframe preview
   - Key-result stat tiles, then a large top image (Tyson doesn't use the term "hero image"; say "top image" or name the photo)
