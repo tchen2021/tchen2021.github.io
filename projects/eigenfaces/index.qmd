@@ -1,0 +1,116 @@
+---
+title: "Eigenfaces: Machine Learning for Facial Recognition"
+pagetitle: "Eigenfaces | Tyson Chen"
+subtitle: "Finding Eigenfaces with Principal Component Analysis and recognizing faces with a Support Vector Machine Classifier"
+description: "PCA on 1,456 celebrity face images to find eigenfaces, then an RBF support vector machine on the eigenface coordinates to recognize 10 people."
+order: 7
+categories: [Computer Vision, Machine Learning, Academic]
+image: thumbnail.png
+image-alt: "The first 8 eigenfaces: two rows of four blurry grayscale face-like images, each labeled with its principal component number and share of variance"
+body-classes: project-page        # hides the default title block; the custom header below replaces it
+toc: true
+toc-location: left
+toc-title: "On this page"
+---
+
+::: {.project-header}
+
+[Carnegie Mellon University · 2026]{.project-eyebrow}
+
+# Eigenfaces {.project-title .unnumbered .unlisted}
+
+[Finding eigenfaces with Principal Component Analysis and recognizing faces with an SVM]{.project-subtitle}
+
+How does a computer tell one face from another? To a computer, a photo is just a grid of thousands of pixel brightness values, and comparing faces pixel by pixel is slow and easily thrown off by lighting. Eigenfaces, proposed by Sirovich and Kirby and turned into a recognition method by Turk and Pentland in 1991, take a different approach: learn a small set of basic "face patterns" from example photos, then describe any face as a mix of those patterns. Each face becomes a short list of numbers that can be compared quickly, which made eigenfaces one of the first practical methods for automated face recognition. Today's face recognition systems use deep neural networks, but they rest on the same core ideas I practiced here: compressing complex data into a compact representation (here with Principal Component Analysis, PCA), training and tuning a machine-learning classifier, and testing it fairly on data it has never seen.
+
+In this problem set I found the eigenfaces of a celebrity face dataset, then used the eigenface coordinates to recognize which of 10 people appears in an image, following the approach of Turk and Pentland with a support vector machine (SVM) classifier.
+
+::: {.project-meta}
+Role
+: Individual problem set (24-678 Computer Vision for Engineers)
+
+Timeline
+: December 2026
+
+Tools
+: Python · scikit-learn · NumPy · OpenCV · Matplotlib · Jupyter
+:::
+
+::: {.project-docs}
+**Full notebook** (all code and outputs)\
+[Read the notebook in browser](eigenfaces.ipynb) (download button at the top right)
+:::
+
+:::
+
+::: {.stat-row}
+::: {.stat}
+[4,096 → 8]{.stat-value}
+[values per image after PCA]{.stat-label}
+:::
+::: {.stat}
+[61.4%]{.stat-value}
+[of the training-face variance captured by the first 8 eigenfaces]{.stat-label}
+:::
+::: {.stat}
+[75%]{.stat-value}
+[test accuracy recognizing 10 people with 80 components]{.stat-label}
+:::
+::: {.stat}
+[1,456]{.stat-value}
+[face images of 10 people, plus 1,000 nonface images]{.stat-label}
+:::
+:::
+
+{{< embed eigenfaces.ipynb#eigenfaces >}}
+
+## The problem
+
+The face images come from the LFWcrop dataset, which holds cropped photos of thousands of celebrities. Only the 10 people with the most images are kept, and a set of 1,000 nonface images downsampled from ImageNet is projected onto the same eigenfaces for comparison. The tasks were to:
+
+- Find the eigenfaces of the training faces and plot the first 8.
+- Plot the faces and nonfaces on the first three principal components.
+- (Optional) Train a classifier on the eigenface coordinates, plot its confusion matrix, and plot the test accuracy against the number of components.
+
+{{< embed eigenfaces.ipynb#histogram >}}
+
+The dataset is heavily unbalanced. George W Bush has 530 images, 36% of the kept data, more than twice as many as Colin Powell (236) and about ten times as many as John Ashcroft (53). This imbalance shapes both the eigenfaces and the classifier.
+
+## What I did
+
+A 64x64 grayscale image is a point in a 4,096-dimensional space, one dimension per pixel, but face images only fill a small part of that space because every face has the same overall layout. PCA finds the few directions along which face images vary the most. These directions are the eigenfaces, and any face can be approximated as a linear combination of them, so each image can be described by a handful of numbers instead of 4,096 pixels.
+
+1. **Load and split.** Read every face image as grayscale, label it with the person's name from the file name, keep the 10 people with the most images, and split them into a training set (1,092 images, 75%) and a test set (364 images, 25%).
+2. **Standardize.** Flatten each 64x64 image into 4,096 pixel values and scale every pixel to zero mean and unit variance (`StandardScaler`), so high-contrast pixels such as hair and background edges don't dominate only because their values swing more.
+3. **PCA.** Fit PCA on the standardized training faces and project the training, test and nonface images onto the components. The scaler and PCA are fit on the training faces only, so no information from the test set leaks into the model.
+4. **Classify.** Train an RBF-kernel SVM (`SVC`) on the PCA coordinates, with `class_weight='balanced'` to offset the unbalanced image counts. `RandomizedSearchCV` picks C and γ from log-uniform ranges with 5-fold cross-validation on the training set.
+5. **Sweep.** Repeat PCA, training and testing for 3 to 130 components.
+
+The first eigenfaces mostly describe lighting and face shape rather than who the person is. PC 1 (26.4%) is a bright face oval on a dark surround, the overall brightness of the face against the background. PC 2 (15.1%) is bright on one side and dark on the other, which matches light coming from one side. PC 4 to PC 8 pick out more local features: the eyes and brows, the mouth, and the forehead. Lighting taking up the first two components is a known weakness of eigenfaces: Belhumeur et al. showed that changes in lighting can make two images of the same person differ more than images of two different people.
+
+{{< embed eigenfaces.ipynb#pca-3d >}}
+
+On the first three components, the training faces form a compact cloud near the origin. The nonface images overlap that cloud heavily but spread much further. Three components are not enough to separate faces from nonfaces: PCA picks the directions that best describe how faces differ from each other, not the directions that best separate faces from other images.
+
+## Results and limits
+
+With 8 components, the classifier reaches only 36.0% test accuracy (131 of 364), barely better than always guessing George W Bush (33%). It predicts Bush for 319 of the 364 test images. Even with balanced class weights, 8 components that mostly describe lighting and face shape don't hold enough information about identity to separate the 10 people.
+
+{{< embed eigenfaces.ipynb#confusion-matrix >}}
+
+Accuracy rises steeply with more components, from 31% with 3 to 41% with 10, 61% with 20 and 73% with 40, then levels off at about 74–75% from 60 to 130 components. Components 10 to 40 add the finer details of the eyes, nose and mouth that differ from person to person, which is where most of the gain comes from. Beyond that, each component carries very little variance, mostly fine detail and noise, so adding more doesn't help. For comparison, guessing at random among 10 people gives 10%.
+
+{{< embed eigenfaces.ipynb#accuracy-sweep >}}
+
+## Next steps
+
+- Separate faces from nonfaces with the reconstruction error (the "distance from face space"): rebuild each image from its eigenface coordinates with `pca.inverse_transform()` and compare it with the original. A face would be rebuilt closely, while a nonface image would come out as a blurry face-like pattern with a large error, even when its first three coordinates fall inside the face cloud.
+- Drop the first few lighting-dominated components before classifying, as Belhumeur et al. suggest.
+
+```{=html}
+<nav class="project-nav" aria-label="Project navigation">
+  <a class="nav-prev" href="../gauge-master/index.html">← Previous: Gauge Master</a>
+  <a class="nav-all" href="../index.html">All projects</a>
+  <a class="nav-next" href="../senior-capstone-vulture/index.html">Next: Vulture Aircraft Design →</a>
+</nav>
+```

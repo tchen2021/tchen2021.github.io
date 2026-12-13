@@ -145,7 +145,7 @@ In future work, I would like to integrate the separate workflows my team built i
 
 ```{=html}
 <nav class="project-nav" aria-label="Project navigation">
-  <a class="nav-prev" href="../gauge-master/index.html">← Previous: Gauge Master</a>
+  <a class="nav-prev" href="../eigenfaces/index.html">← Previous: Eigenfaces</a>
   <a class="nav-all" href="../index.html">All projects</a>
   <a class="nav-next" href="../cal-poly-dbf-propulsion/index.html">Next: Cal Poly DBF Propulsion →</a>
 </nav>
