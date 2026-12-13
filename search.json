@@ -21,74 +21,39 @@
     "text": "Contact\nSend me a message about roles, research, or projects and I’ll reply by email.\n\n  \n    Name\n    \n  \n  \n    Email\n    \n  \n  \n    Message\n    \n  \n   \n  Send message"
   },
   {
-    "objectID": "projects/cal-poly-dbf-propulsion/index.html",
-    "href": "projects/cal-poly-dbf-propulsion/index.html",
-    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "objectID": "projects/gauge-master/index.html",
+    "href": "projects/gauge-master/index.html",
+    "title": "Gauge Master",
     "section": "",
-    "text": "Cal Poly San Luis Obispo · 2023–2024\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\nI led the propulsion subteam for Cal Poly’s first entry in SAE Aero Design (Regular Class), a competition to carry as much payload as possible and still take off within 100 ft. We modeled more than 100 motor/propeller combinations, narrowed them to about 10 based on thrust and power perofrmance, and verified the final selection model in the wind tunnel.\n\n\nRole\n\nPropulsion Lead, 4-person subteam in a 30-member club\n\nTeam\n\nCal Poly Design Build Fly · faculty advisor Dr. Paulo Iscold\n\nTimeline\n\nSeptember 2023 – June 2024 · SAE Aero Design 2024\n\nTools\n\nMATLAB · Drela first-order motor model · APC propeller data · MotoCalc · Tyto Robotics 1780 dynamometer + RCBenchmark · Cal Poly Low-Speed Wind Tunnel\n\n\n\n\nTechnical Design Report (team report, 29 pages)\nRead in browser · Download PDF\n\n  Preview the report here"
+    "text": "Carnegie Mellon University · 2026\n\n\nCamera-vision-based reading of analog gauges and indicator lights for remote monitoring\nPicture this: your business operates a large array of pneumatic pressure gauges (or any legacy systems with analog gauges and indicators). They are nearing the tail end of their service life but still have several years left. Their reliable operation is still critical to your overall infrastructure, so you want to monitor and log their states in a timely and scalable manner. However, the industry-default option of retrofitting your array with digital programmable logic controllers (PLCs) is too costly and may void original warranties. How can you address this need in a rapid, scalable, and cost-effective manner?\nWe propose Gauge Master, a vision-based system that continuously monitors your fleet of instruments with a digital dashboard and automatic ticketing system. Below I share how three teammates and I built a working demonstration of our idea.\n\n\nTeam\n\nHormuz Buhariwalla, Sejin Han, Nopharut Laopornpichayanuwat\n\nTools\n\nOpenCV · Python · InfluxDB · Grafana · Jira · Docker\n\n\n\n GitHub repository\n\nFinal Report (team report, 43 pages)\nRead in browser · Download PDF\n\n  Preview the report here\n  \n\nFinal Presentation (11 slides)\nRead in browser · Download PDF\n\n  Preview the slides here"
   },
   {
-    "objectID": "projects/cal-poly-dbf-propulsion/index.html#the-problem",
-    "href": "projects/cal-poly-dbf-propulsion/index.html#the-problem",
-    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "objectID": "projects/gauge-master/index.html#the-problem",
+    "href": "projects/gauge-master/index.html#the-problem",
+    "title": "Gauge Master",
     "section": "The problem",
-    "text": "The problem\nSAE Aero Design rewards the payload an aircraft carries, but the aircraft has to leave the ground within 100 ft, run on a single motor on a 750 W power limiter, and stay under the FAA’s 55 lb gross weight. With power fixed, takeoff distance comes down to how much thrust the propulsion system can produce from a standstill to liftoff speed (about 25 ft/s), so the motor and propeller choice is critical in ensure the aircraft can liftoff while leaving overhead for maximum payload."
+    "text": "The problem\nThis system was developed out of a real industry need inspired by Nopharut’s experience working in the petroleum industry. His company operates a large fleet of legacy pneumatic pressure gauges. These systems are in a remote location, and there is no way of monitoring them except to send operators on site to read the gauge cluster manually. Having personally worked on these systems, he recognized the need for a cost-effective and scalable solution to monitor them remotely, catch system abnormalities, and address them in a timely manner before the systems fail and lead to costly downtime and repairs.\n\n\n\n\n\n\n\n\n\n\n\nThe pneumatic controllers and gauge cluster that inspired this project."
   },
   {
-    "objectID": "projects/cal-poly-dbf-propulsion/index.html#my-role",
-    "href": "projects/cal-poly-dbf-propulsion/index.html#my-role",
-    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
-    "section": "My role",
-    "text": "My role\nI was Propulsion Lead for a 4-person subteam, one of six subsystems in a 30-member club. I:\n\nBuilt the motor/propeller selection process and the root-solver that finds the operating point at the 750 W limit.\nRan the elimination from 100+ candidates down to about 10 and handed them to the Performance subteam, whose takeoff and scoring models are fed back into the iterative design loop.\nOrganized the wind-tunnel tests used to validate our model and check the power limiter.\nRan twice-weekly 3-hour subteam meetings and worked with the five other subsystem leads and the club president and VP to resolve integration issues."
-  },
-  {
-    "objectID": "projects/cal-poly-dbf-propulsion/index.html#what-we-did",
-    "href": "projects/cal-poly-dbf-propulsion/index.html#what-we-did",
-    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "objectID": "projects/gauge-master/index.html#what-we-did",
+    "href": "projects/gauge-master/index.html#what-we-did",
+    "title": "Gauge Master",
     "section": "What we did",
-    "text": "What we did\n1. Model every combination. We paired propellers from APC’s performance database with motors from MotoCalc, assuming a 6S battery and no speed-controller losses. For each pair, a first-order DC motor model (Drela) was matched to APC’s propeller data at equal torque and RPM. The 750 W limiter was modeled with a bisection root-solver that finds the motor voltage at which electrical power reaches the limit. The output is a thrust-versus-airspeed curve for each combination. We only considered propellers at least 17 in. in diameter with a pitch/diameter ratio below 0.5, which favors static thrust.\n2. Screen in stages. The best combination isn’t simply the one with the highest static thrust, because some propellers lose thrust quickly as airspeed rises. So we filtered in stages:\n\n\n\nSelection flowchart. Top: every combination is checked for a takeoff under 100 ft and stored. Bottom: stored candidates must have motor and propeller efficiency peaks at about the same airspeed, competitive thrust, a full 750 W draw through takeoff, and high motor efficiency.\n\n\n3. Pick the pair. The T-Motor AT5230A (200 KV) with an APC 24x12E propeller came out on top. We picked T-Motor for reliability across earlier seasons and APC for its published performance data, which our model relies on. We chose a single tractor (front-mounted) layout over a pusher for its higher propulsive efficiency and less slipstream interference with the tail.\n\n\n\nPredicted thrust (green) against drag plus rolling friction (orange) for the chosen pair. Thrust stays near 9 lbf through the takeoff roll. The jump at 25.4 ft/s is the 15° rotation at liftoff.\n\n\n4. Verify in the wind tunnel. We mounted the motor on a stand at the outlet of Cal Poly’s Low-Speed Wind Tunnel and recorded thrust and torque with a Tyto Robotics 1780 dynamometer (RCBenchmark software) across a range of windspeeds. The battery, power limiter, dynamometer and speed controller were wired in series, so the same test also confirmed that the power limiter worked.\n\n\n\n\n\n\nTest stand at the outlet of Cal Poly’s Low-Speed Wind Tunnel: motor and propeller on the dynamometer, speed controller on the mast, 6S 4500 mAh battery in front.\n\n\n\n\n\n\n\nPrototype in flight (photo from the design report cover).\n\n\n\n\n\n5. Fly it. Flight tests were the final check of the propulsion system on the aircraft.\n\n  \n    \n  \n  Prototype flight test. If the player doesn't load, watch it on Google Drive."
+    "text": "What we did\nWith priorities on rapid concept-to-demonstration time and cost-effectiveness, we proposed a system that uses a fixed camera to monitor an instrument cluster of analog gauges and indicator lights. Computer vision algorithms process the camera feed and read the gauge needle positions and the on/off status of the indicator lights. The extracted gauge values and indicator light states are handed off to a digital dashboard, where operators can monitor the system’s state and receive alerts and tickets when the system is operating beyond normal thresholds. Our mock test rig demonstrates every step in this process, from image capture through dashboard visualization and ticketing.\n\n\n\nSystem overview: test rig, camera, image processing, digital values, dashboard, and alerts (Fig. 1 of the final report).\n\n\nMy primary responsibility on the team was developing the gauge-reading computer vision algorithm. After Hormuz’s perspective transformation gives me a consistent, face-on view of the instrument cluster, I apply OpenCV’s contour detection functions to isolate the gauge faces and then use parent–child relationships to isolate the needle pixels. Selecting only pixels within a certain range of radial distances ensures that I pick out needle pixels and no other dial markings. Taking the geometric center of those pixels, I map its angle to a pressure based on the gauge’s scale.\n\n\n\nThe gauge-reading algorithm, from the final presentation."
   },
   {
-    "objectID": "projects/cal-poly-dbf-propulsion/index.html#results-and-limits",
-    "href": "projects/cal-poly-dbf-propulsion/index.html#results-and-limits",
-    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
-    "section": "Results and limits",
-    "text": "Results and limits\nThe model matched the tunnel data within 10%, and closely from 25 to 40 ft/s, which covers liftoff speed. With that check, we committed to the AT5230A + 24x12E. Using our thrust curve, the Performance subteam’s takeoff model predicted liftoff in 95.9 ft at 25.4 ft/s with 35.6 lb of payload. At competition, the aircraft placed 6th of 33 teams internationally and 2nd in the US, and the design report scored 93%.\n\n\n\nMeasured thrust at maximum power draw on two test days (triangles) against the model (line). The low-speed scatter comes from uneven flow at the tunnel outlet.\n\n\nThe test setup and the model both had limits:\n\nNon-uniform tunnel flow. The outlet flow was faster at the edges than in the center, and our large propellers reached into that uneven region. That likely explains most of the disagreement below 25 ft/s.\nSimplified motor model. The model ignores magnetic lag, motor air resistance, resistive heating and speed-controller losses. The 10% margin absorbs these losses, but it doesn’t measure them separately."
+    "objectID": "projects/gauge-master/index.html#results",
+    "href": "projects/gauge-master/index.html#results",
+    "title": "Gauge Master",
+    "section": "Results",
+    "text": "Results\nWe successfully built a consistent, working demonstration using our mock test rig. All functions work properly under both bright overhead lighting and darker ambient lighting.\nPossible limitations of the gauge-reading algorithm to test for, given additional time:\n\nGauge reading may not work under more extreme lighting, blur, and steep viewing angles with panel reflections. Whether foreign objects that obstruct the gauge affect the reading also needs to be tested. Additional image processing to lessen the effects of these conditions may need to be implemented."
   },
   {
-    "objectID": "projects/cal-poly-dbf-propulsion/index.html#reflection",
-    "href": "projects/cal-poly-dbf-propulsion/index.html#reflection",
-    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
-    "section": "Reflection",
-    "text": "Reflection\nOn the technical side, this project helped close the gap between theory in the textbook and a living, collaborative project that involves open-ended design, building, and live-testing. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.\n\n  ← Previous: Vulture Aircraft Design\n  All projects\n  Next: Flight Testing →"
-  },
-  {
-    "objectID": "projects/cal-poly-flight-testing/index.html",
-    "href": "projects/cal-poly-flight-testing/index.html",
-    "title": "Flight Testing",
-    "section": "",
-    "text": "Cal Poly San Luis Obispo · 2025\n\n\nHands-on flight-testing experience for aircraft performance verification\nIn this flight-testing class at Cal Poly, I had the privilege of gaining firsthand experience in flight test engineering and operations, both from the control room and from the cockpit as a flight test engineer. I learned the theory and practical equations used to predict aircraft performance, including the neutral point (weight and balance), stall testing, glide ratio, pitot-static tube calibration, and drag polar extraction with PIW–VIW (power independent of weight – velocity independent of weight). I gained a deeper appreciation of the concepts by bringing the theory to life in real aircraft flight tests.\n\n\nTeam\n\nMichael Chen, David Harris, Justin Mills\n\nTools\n\nMATLAB · IADS\n\n\n\n\nFlight test reports (team reports, one per test)\n\nPitot-static position error correction, Cirrus SR22T (11 pages)\nRead in browser · Download PDF\nStall, RV-7A (15 pages)\nRead in browser · Download PDF\nPIW–VIW drag polar, RV-7A (17 pages)\nRead in browser · Download PDF\nNeutral point, RV-7A (17 pages)\nRead in browser · Download PDF\nClimb and glide performance, Cirrus SR22T (14 pages)\nRead in browser · Download PDF"
-  },
-  {
-    "objectID": "projects/cal-poly-flight-testing/index.html#what-i-learned",
-    "href": "projects/cal-poly-flight-testing/index.html#what-i-learned",
-    "title": "Flight Testing",
-    "section": "What I learned",
-    "text": "What I learned\nFrom this course I:\n\nTranslated textbook aircraft performance theory into real-world practical testing.\nCompiled flight test reports focused on succinct, efficient engineering communication.\nConducted live aircraft flight tests as a flight test engineer on the aircraft and from the control room, which sharpened my teamwork, communication and attention to detail, with zero tolerance for error, knowing that an operational error could be life-threatening.\n\n\n  \n    \n  \n  Recording of a live flight test. If the player doesn't load, watch it on Google Drive.\n\n\n\n\nThe control room during a test flight, tracking N459CP live on ADS-B Exchange.\n\n\n\n  ← Previous: Cal Poly DBF Propulsion\n  All projects"
-  },
-  {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Research",
-    "section": "",
-    "text": "Coming soon."
-  },
-  {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
-    "section": "",
-    "text": "Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVulture: Senior Aircraft Design Capstone\n\n\nA cost-effective, multirole tactical aircraft for training, light attack, and armed reconnaissance\n\n\n\nAerospace\n\nAerodynamics\n\nAircraft Design\n\nAcademic\n\n\n\n\n\n\n\n\n\n\n\n\n\nCal Poly DBF (Design Build Fly) Propulsion Team Lead\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\n\n\n\nAerospace\n\nPropulsion\n\nCompetition\n\nWind-Tunnel Testing\n\n\n\n\n\n\n\n\n\n\n\n\n\nFlight Testing\n\n\nHands-on flight-testing experience for aircraft performance verification\n\n\n\nAerospace\n\nFlight Testing\n\nAcademic\n\n\n\n\n\n\nNo matching items"
+    "objectID": "projects/gauge-master/index.html#next-steps",
+    "href": "projects/gauge-master/index.html#next-steps",
+    "title": "Gauge Master",
+    "section": "Next steps",
+    "text": "Next steps\n\nTo further back up Gauge Master’s scalability claim, I would want to implement an automated algorithm that maps needle position to gauge reading. Currently, the mapping equation is customized for this test rig’s particular gauge, and the reading would not work for a gauge with a different scale.\nIntegrating the system with cloud storage (the demo’s dashboard is hosted locally on the computer) would enable automatic capture of abnormalities, linking the footage to the corresponding incident ticket for traceability.\nValidate the system on a real industrial panel under real operating and viewing conditions.\n\n\n  \n  All projects\n  Next: Vulture Aircraft Design →"
   },
   {
     "objectID": "projects/senior-capstone-vulture/index.html",
@@ -130,7 +95,77 @@
     "href": "projects/senior-capstone-vulture/index.html#reflection",
     "title": "Vulture: Senior Aircraft Design Capstone",
     "section": "Reflection",
-    "text": "Reflection\nI learned how to approach a deep, open-ended design problem in a team environment: taking ownership of a critical subsystem, finding the resources to implement a solution, and refining it with team feedback. I also learned how to communicate my design to industry professionals.\nIn future work, I would like to integrate the separate workflows my team built into one cohesive package, and to use mathematically rigorous optimization solvers that treat the whole design problem as one large optimization problem.\n\n  \n  All projects\n  Next: Cal Poly DBF Propulsion →"
+    "text": "Reflection\nI learned how to approach a deep, open-ended design problem in a team environment: taking ownership of a critical subsystem, finding the resources to implement a solution, and refining it with team feedback. I also learned how to communicate my design to industry professionals.\nIn future work, I would like to integrate the separate workflows my team built into one cohesive package, and to use mathematically rigorous optimization solvers that treat the whole design problem as one large optimization problem.\n\n  ← Previous: Gauge Master\n  All projects\n  Next: Cal Poly DBF Propulsion →"
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGauge Master\n\n\nCamera-vision-based reading of analog gauges and indicator lights for remote monitoring\n\n\n\nComputer Vision\n\nAcademic\n\n\n\n\n\n\n\n\n\n\n\n\n\nVulture: Senior Aircraft Design Capstone\n\n\nA cost-effective, multirole tactical aircraft for training, light attack, and armed reconnaissance\n\n\n\nAerospace\n\nAerodynamics\n\nAircraft Design\n\nAcademic\n\n\n\n\n\n\n\n\n\n\n\n\n\nCal Poly DBF (Design Build Fly) Propulsion Team Lead\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\n\n\n\nAerospace\n\nPropulsion\n\nCompetition\n\nWind-Tunnel Testing\n\n\n\n\n\n\n\n\n\n\n\n\n\nFlight Testing\n\n\nHands-on flight-testing experience for aircraft performance verification\n\n\n\nAerospace\n\nFlight Testing\n\nAcademic\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "Coming soon."
+  },
+  {
+    "objectID": "projects/cal-poly-flight-testing/index.html",
+    "href": "projects/cal-poly-flight-testing/index.html",
+    "title": "Flight Testing",
+    "section": "",
+    "text": "Cal Poly San Luis Obispo · 2025\n\n\nHands-on flight-testing experience for aircraft performance verification\nIn this flight-testing class at Cal Poly, I had the privilege of gaining firsthand experience in flight test engineering and operations, both from the control room and from the cockpit as a flight test engineer. I learned the theory and practical equations used to predict aircraft performance, including the neutral point (weight and balance), stall testing, glide ratio, pitot-static tube calibration, and drag polar extraction with PIW–VIW (power independent of weight – velocity independent of weight). I gained a deeper appreciation of the concepts by bringing the theory to life in real aircraft flight tests.\n\n\nTeam\n\nMichael Chen, David Harris, Justin Mills\n\nTools\n\nMATLAB · IADS\n\n\n\n\nFlight test reports (team reports, one per test)\n\nPitot-static position error correction, Cirrus SR22T (11 pages)\nRead in browser · Download PDF\nStall, RV-7A (15 pages)\nRead in browser · Download PDF\nPIW–VIW drag polar, RV-7A (17 pages)\nRead in browser · Download PDF\nNeutral point, RV-7A (17 pages)\nRead in browser · Download PDF\nClimb and glide performance, Cirrus SR22T (14 pages)\nRead in browser · Download PDF"
+  },
+  {
+    "objectID": "projects/cal-poly-flight-testing/index.html#what-i-learned",
+    "href": "projects/cal-poly-flight-testing/index.html#what-i-learned",
+    "title": "Flight Testing",
+    "section": "What I learned",
+    "text": "What I learned\nFrom this course I:\n\nTranslated textbook aircraft performance theory into real-world practical testing.\nCompiled flight test reports focused on succinct, efficient engineering communication.\nConducted live aircraft flight tests as a flight test engineer on the aircraft and from the control room, which sharpened my teamwork, communication and attention to detail, with zero tolerance for error, knowing that an operational error could be life-threatening.\n\n\n  \n    \n  \n  Recording of a live flight test. If the player doesn't load, watch it on Google Drive.\n\n\n\n\nThe control room during a test flight, tracking N459CP live on ADS-B Exchange.\n\n\n\n  ← Previous: Cal Poly DBF Propulsion\n  All projects"
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html",
+    "href": "projects/cal-poly-dbf-propulsion/index.html",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "",
+    "text": "Cal Poly San Luis Obispo · 2023–2024\n\n\nMotor and propeller selection for a 15 ft cargo aircraft limited to 750 W\nI led the propulsion subteam for Cal Poly’s first entry in SAE Aero Design (Regular Class), a competition to carry as much payload as possible and still take off within 100 ft. We modeled more than 100 motor/propeller combinations, narrowed them to about 10 based on thrust and power perofrmance, and verified the final selection model in the wind tunnel.\n\n\nRole\n\nPropulsion Lead, 4-person subteam in a 30-member club\n\nTeam\n\nCal Poly Design Build Fly · faculty advisor Dr. Paulo Iscold\n\nTimeline\n\nSeptember 2023 – June 2024 · SAE Aero Design 2024\n\nTools\n\nMATLAB · Drela first-order motor model · APC propeller data · MotoCalc · Tyto Robotics 1780 dynamometer + RCBenchmark · Cal Poly Low-Speed Wind Tunnel\n\n\n\n\nTechnical Design Report (team report, 29 pages)\nRead in browser · Download PDF\n\n  Preview the report here"
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#the-problem",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#the-problem",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "The problem",
+    "text": "The problem\nSAE Aero Design rewards the payload an aircraft carries, but the aircraft has to leave the ground within 100 ft, run on a single motor on a 750 W power limiter, and stay under the FAA’s 55 lb gross weight. With power fixed, takeoff distance comes down to how much thrust the propulsion system can produce from a standstill to liftoff speed (about 25 ft/s), so the motor and propeller choice is critical in ensure the aircraft can liftoff while leaving overhead for maximum payload."
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#my-role",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#my-role",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "My role",
+    "text": "My role\nI was Propulsion Lead for a 4-person subteam, one of six subsystems in a 30-member club. I:\n\nBuilt the motor/propeller selection process and the root-solver that finds the operating point at the 750 W limit.\nRan the elimination from 100+ candidates down to about 10 and handed them to the Performance subteam, whose takeoff and scoring models are fed back into the iterative design loop.\nOrganized the wind-tunnel tests used to validate our model and check the power limiter.\nRan twice-weekly 3-hour subteam meetings and worked with the five other subsystem leads and the club president and VP to resolve integration issues."
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#what-we-did",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#what-we-did",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "What we did",
+    "text": "What we did\n1. Model every combination. We paired propellers from APC’s performance database with motors from MotoCalc, assuming a 6S battery and no speed-controller losses. For each pair, a first-order DC motor model (Drela) was matched to APC’s propeller data at equal torque and RPM. The 750 W limiter was modeled with a bisection root-solver that finds the motor voltage at which electrical power reaches the limit. The output is a thrust-versus-airspeed curve for each combination. We only considered propellers at least 17 in. in diameter with a pitch/diameter ratio below 0.5, which favors static thrust.\n2. Screen in stages. The best combination isn’t simply the one with the highest static thrust, because some propellers lose thrust quickly as airspeed rises. So we filtered in stages:\n\n\n\nSelection flowchart. Top: every combination is checked for a takeoff under 100 ft and stored. Bottom: stored candidates must have motor and propeller efficiency peaks at about the same airspeed, competitive thrust, a full 750 W draw through takeoff, and high motor efficiency.\n\n\n3. Pick the pair. The T-Motor AT5230A (200 KV) with an APC 24x12E propeller came out on top. We picked T-Motor for reliability across earlier seasons and APC for its published performance data, which our model relies on. We chose a single tractor (front-mounted) layout over a pusher for its higher propulsive efficiency and less slipstream interference with the tail.\n\n\n\nPredicted thrust (green) against drag plus rolling friction (orange) for the chosen pair. Thrust stays near 9 lbf through the takeoff roll. The jump at 25.4 ft/s is the 15° rotation at liftoff.\n\n\n4. Verify in the wind tunnel. We mounted the motor on a stand at the outlet of Cal Poly’s Low-Speed Wind Tunnel and recorded thrust and torque with a Tyto Robotics 1780 dynamometer (RCBenchmark software) across a range of windspeeds. The battery, power limiter, dynamometer and speed controller were wired in series, so the same test also confirmed that the power limiter worked.\n\n\n\n\n\n\nTest stand at the outlet of Cal Poly’s Low-Speed Wind Tunnel: motor and propeller on the dynamometer, speed controller on the mast, 6S 4500 mAh battery in front.\n\n\n\n\n\n\n\nPrototype in flight (photo from the design report cover).\n\n\n\n\n\n5. Fly it. Flight tests were the final check of the propulsion system on the aircraft.\n\n  \n    \n  \n  Prototype flight test. If the player doesn't load, watch it on Google Drive."
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#results-and-limits",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#results-and-limits",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "Results and limits",
+    "text": "Results and limits\nThe model matched the tunnel data within 10%, and closely from 25 to 40 ft/s, which covers liftoff speed. With that check, we committed to the AT5230A + 24x12E. Using our thrust curve, the Performance subteam’s takeoff model predicted liftoff in 95.9 ft at 25.4 ft/s with 35.6 lb of payload. At competition, the aircraft placed 6th of 33 teams internationally and 2nd in the US, and the design report scored 93%.\n\n\n\nMeasured thrust at maximum power draw on two test days (triangles) against the model (line). The low-speed scatter comes from uneven flow at the tunnel outlet.\n\n\nThe test setup and the model both had limits:\n\nNon-uniform tunnel flow. The outlet flow was faster at the edges than in the center, and our large propellers reached into that uneven region. That likely explains most of the disagreement below 25 ft/s.\nSimplified motor model. The model ignores magnetic lag, motor air resistance, resistive heating and speed-controller losses. The 10% margin absorbs these losses, but it doesn’t measure them separately."
+  },
+  {
+    "objectID": "projects/cal-poly-dbf-propulsion/index.html#reflection",
+    "href": "projects/cal-poly-dbf-propulsion/index.html#reflection",
+    "title": "Cal Poly DBF (Design Build Fly) Propulsion Team Lead",
+    "section": "Reflection",
+    "text": "Reflection\nOn the technical side, this project helped close the gap between theory in the textbook and a living, collaborative project that involves open-ended design, building, and live-testing. A hands-on tunnel test was enough to show where our first-order model held up and where it didn’t. On the team side, I learned to depersonalize engineering disagreements, keep system-level priorities in front of the group, and manage communication across disciplines.\n\n  ← Previous: Vulture Aircraft Design\n  All projects\n  Next: Flight Testing →"
   },
   {
     "objectID": "index.html",
