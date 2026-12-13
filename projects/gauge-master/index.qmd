@@ -1,0 +1,120 @@
+---
+title: "Gauge Master"
+pagetitle: "Gauge Master | Tyson Chen"
+subtitle: "Camera-vision-based reading of analog gauges and indicator lights for remote monitoring"
+description: "A camera and OpenCV pipeline that reads analog pressure gauges and indicator lights and feeds a live dashboard with automatic ticketing. I built the gauge-reading algorithm."
+order: 5
+categories: [Computer Vision, Academic]
+image: thumbnail.jpg
+image-alt: "Black test panel with two white 0–60 psi pressure gauges, four lit red indicator lights and an ArUco marker at each corner"
+body-classes: project-page        # hides the default title block; the custom header below replaces it
+toc: true
+toc-location: left
+toc-title: "On this page"
+resources:
+  - files/*.pdf
+---
+
+::: {.project-header}
+
+[Carnegie Mellon University · 2026]{.project-eyebrow}
+
+# Gauge Master {.project-title .unnumbered .unlisted}
+
+[Camera-vision-based reading of analog gauges and indicator lights for remote monitoring]{.project-subtitle}
+
+Picture this: your business operates a large array of pneumatic pressure gauges (or any legacy systems with analog gauges and indicators). They are nearing the tail end of their service life but still have several years left. Their reliable operation is still critical to your overall infrastructure, so you want to monitor and log their states in a timely and scalable manner. However, the industry-default option of retrofitting your array with digital programmable logic controllers (PLCs) is too costly and may void original warranties. How can you address this need in a rapid, scalable, and cost-effective manner?
+
+We propose Gauge Master, a vision-based system that continuously monitors your fleet of instruments with a digital dashboard and automatic ticketing system. Below I share how three teammates and I built a working demonstration of our idea.
+
+::: {.project-meta}
+Team
+: Hormuz Buhariwalla, Sejin Han, Nopharut Laopornpichayanuwat
+
+Tools
+: OpenCV · Python · InfluxDB · Grafana · Jira · Docker
+:::
+
+[<i class="bi bi-github"></i> GitHub repository](https://github.com/tchen2021/gauge_master){.repo-button}
+
+::: {.project-docs}
+**Final Report** (team report, 43 pages)\
+[Read in browser](files/gauge-master-final-report.pdf){target="_blank" rel="noopener"} · [Download PDF](files/gauge-master-final-report.pdf){download=""}
+
+```{=html}
+<details class="pdf-preview">
+  <summary>Preview the report here</summary>
+  <iframe src="files/gauge-master-final-report.pdf" title="Gauge Master final report (PDF)" loading="lazy"></iframe>
+</details>
+```
+
+**Final Presentation** (11 slides)\
+[Read in browser](files/gauge-master-final-presentation.pdf){target="_blank" rel="noopener"} · [Download PDF](files/gauge-master-final-presentation.pdf){download=""}
+
+```{=html}
+<details class="pdf-preview">
+  <summary>Preview the slides here</summary>
+  <iframe src="files/gauge-master-final-presentation.pdf" title="Gauge Master final presentation slides (PDF)" loading="lazy"></iframe>
+</details>
+```
+:::
+
+:::
+
+![](thumbnail.jpg){fig-alt="The mock test rig: a black panel with two white 0–60 psi pressure gauges, four lit red indicator lights below them, and an ArUco marker at each corner"}
+
+```{=html}
+<figure class="video-embed">
+  <div class="ratio ratio-16x9">
+    <iframe src="https://drive.google.com/file/d/1TAdjWMcFbYkfMOez6BRljfZvg4-qgYh1/preview"
+            title="Gauge Master video demonstration" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <figcaption>Video demonstration. If the player doesn't load, <a href="https://drive.google.com/file/d/1TAdjWMcFbYkfMOez6BRljfZvg4-qgYh1/view">watch it on Google Drive</a>.</figcaption>
+</figure>
+```
+
+## The problem
+
+This system was developed out of a real industry need inspired by Nopharut's experience working in the petroleum industry. His company operates a large fleet of legacy pneumatic pressure gauges. These systems are in a remote location, and there is no way of monitoring them except to send operators on site to read the gauge cluster manually. Having personally worked on these systems, he recognized the need for a cost-effective and scalable solution to monitor them remotely, catch system abnormalities, and address them in a timely manner before the systems fail and lead to costly downtime and repairs.
+
+::: {layout="[[64,36]]" layout-valign="center"}
+![](images/compressor_station.jpg){fig-alt="Red compressor package at an outdoor petroleum facility: vertical vessels, piping and grated walkways with handrails, a lattice tower behind under an overcast sky"}
+
+![](images/gauge_cluster.jpg){fig-alt="Red compressor control panel labeled K-5600 with a row of five round analog gauges at the top, switches, and two rows of indicator lamps"}
+:::
+
+::: {.group-caption}
+The pneumatic controllers and gauge cluster that inspired this project.
+:::
+
+## What we did
+
+With priorities on rapid concept-to-demonstration time and cost-effectiveness, we proposed a system that uses a fixed camera to monitor an instrument cluster of analog gauges and indicator lights. Computer vision algorithms process the camera feed and read the gauge needle positions and the on/off status of the indicator lights. The extracted gauge values and indicator light states are handed off to a digital dashboard, where operators can monitor the system's state and receive alerts and tickets when the system is operating beyond normal thresholds. Our mock test rig demonstrates every step in this process, from image capture through dashboard visualization and ticketing.
+
+![System overview: test rig, camera, image processing, digital values, dashboard, and alerts (Fig. 1 of the final report).](images/system_overview.png){fig-alt="Flow diagram left to right: a test rig with two gauges and three lights, a camera, image processing (gauge detection and needle angle estimation, indicator light state classification), digital values (gauge pressures and light states), a dashboard on a laptop, and alerts and logging (threshold alarms, data logging, historical trends). Below, a close-up of the prototype test rig and a System Flow box: capture, process, visualize, monitor."}
+
+My primary responsibility on the team was developing the gauge-reading computer vision algorithm. After Hormuz's perspective transformation gives me a consistent, face-on view of the instrument cluster, I apply OpenCV's contour detection functions to isolate the gauge faces and then use parent–child relationships to isolate the needle pixels. Selecting only pixels within a certain range of radial distances ensures that I pick out needle pixels and no other dial markings. Taking the geometric center of those pixels, I map its angle to a pressure based on the gauge's scale.
+
+![The gauge-reading algorithm, from the final presentation.](images/reading_the_gauge.png){fig-alt="Three panels and two text columns. Left: a segmented gauge face, outlined in green as the parent contour, with holes in blue and the needle in orange. Middle: the live output on the rectified panel, with needle lines drawn and readings of 25.6 psi and 0.0 psi and four lights marked OFF. Right: a dial diagram with angle theta, a shaded needle ring from 0.40 to 0.70 R, and the formula P = (225° − θ) ÷ 270° × 60 psi. Below: steps to find both gauges and read a single gauge, and three challenges: glare and shadows, parallax, and the needle merging with large numerals."}
+
+## Results
+
+We successfully built a consistent, working demonstration using our mock test rig. All functions work properly under both bright overhead lighting and darker ambient lighting.
+
+Possible limitations of the gauge-reading algorithm to test for, given additional time:
+
+- Gauge reading may not work under more extreme lighting, blur, and steep viewing angles with panel reflections. Whether foreign objects that obstruct the gauge affect the reading also needs to be tested. Additional image processing to lessen the effects of these conditions may need to be implemented.
+
+## Next steps
+
+- To further back up Gauge Master's scalability claim, I would want to implement an automated algorithm that maps needle position to gauge reading. Currently, the mapping equation is customized for this test rig's particular gauge, and the reading would not work for a gauge with a different scale.
+- Integrating the system with cloud storage (the demo's dashboard is hosted locally on the computer) would enable automatic capture of abnormalities, linking the footage to the corresponding incident ticket for traceability.
+- Validate the system on a real industrial panel under real operating and viewing conditions.
+
+```{=html}
+<nav class="project-nav" aria-label="Project navigation">
+  <span class="nav-prev"></span>
+  <a class="nav-all" href="../index.html">All projects</a>
+  <a class="nav-next" href="../senior-capstone-vulture/index.html">Next: Vulture Aircraft Design →</a>
+</nav>
+```
