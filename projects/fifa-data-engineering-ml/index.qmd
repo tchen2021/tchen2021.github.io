@@ -21,7 +21,7 @@ toc-title: "On this page"
 
 [From FIFA player spreadsheets to a database, analytics, machine learning, a fine-tuned language model and cloud deployment]{.project-subtitle}
 
-A practice of the data engineering and MLOps pipeline, using FIFA player spreadsheets to create a PostgresSQL database, then performing analytics, machine learning model training, language model fine-tuning, and model deployment on the cloud.
+A practice of the data engineering and MLOps pipeline, using FIFA player spreadsheets to create a PostgreSQL database, then performing analytics, machine learning model training, language model fine-tuning, and model deployment on the cloud.
 
 This project encapsulates and combines the majority of tools I learned in 14-763 Systems and Toolchains for AI Engineers into a cohesive workflow based on real-world data. Including but not limited to data engineering (PySpark), data streaming (Kafka), data ingestion and storage (SQL), ML frameworks (PyTorch), language models and fine-tuning, deployment of ML models to the Cloud (Google Cloud Platform) and agentic engineering (validating agentic implementation against my own)
 
@@ -69,11 +69,11 @@ Tools
 
 Suppose you are a FIFA analyst or the manager of a team, and you want to gain valuable insights that can inform your strategy that will make or break the team. By leveraging the power of the entire player dataset of all registered FIFA players across many years, you want to understand the relationships and trends at the national level, club level, and at the individual level. For instance, this project can estimate a player's overall value based on their skillsets and features, so you can decide roughly how much to pay your newest player based on sports wide data.
 
-You want a tool that can help you gain all these insights in a fast, accessible, and secure way. You don't have the experience/time to write the SQL queries yourself. No problem, this project takes of this problem.
+You want a tool that can help you gain all these insights in a fast, accessible, and secure way. You don't have the experience/time to write the SQL queries yourself. No problem, this project takes care of this problem.
 
 You don't want to lug around an entire computer every time you want to use the tool? No problem, this tool can be easily deployed onto the cloud at an affordable rate so you can access it on any electronic device.
 
-Want to know how much buzz your team is generating social media? This tool can also help you track your popularity on YouTube based on comments using keywords.
+Want to know how much buzz your team is generating on social media? This tool can also help you track your popularity on YouTube based on comments using keywords.
 
 ## The dataset
 
@@ -370,6 +370,8 @@ After tuning, both models performed very similarly, with the MLP slightly ahead 
 
 **MLP:** two hidden layers with ReLU and one linear output, MSE loss, AdamW (weight decay 10⁻⁴) with a cosine learning-rate schedule. The best epoch of each configuration is saved by validation RMSE. Market value is predicted in millions of euros.
 :::
+
+[Thumbnail photo: [2022 FIFA World Cup Germany 1–2 Japan (21)](https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_Germany_1%E2%80%932_Japan_-_(21).jpg) by Hossein Zohrevand, Tasnim News Agency, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped and combined with tool icons.]{.small .text-muted}
 
 ```{=html}
 <nav class="project-nav" aria-label="Project navigation">
