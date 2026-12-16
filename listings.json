@@ -2,7 +2,9 @@
   {
     "listing": "/projects/index.html",
     "items": [
+      "/projects/fifa-data-engineering-ml/index.html",
       "/projects/gauge-master/index.html",
+      "/projects/eigenfaces/index.html",
       "/projects/senior-capstone-vulture/index.html",
       "/projects/cal-poly-dbf-propulsion/index.html",
       "/projects/cal-poly-flight-testing/index.html"
