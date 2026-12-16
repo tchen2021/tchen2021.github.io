@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-project-listing .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
@@ -96,7 +96,7 @@ ul.task-list li input[type="checkbox"] {
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-project-listing'] = new List('listing-project-listing', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -394,13 +394,9 @@ window.Quarto = {
 
 
 <p>Engineering projects, from AI/ML work at Carnegie Mellon to aerospace design at Cal Poly. Use the categories to filter.</p>
-
-
-
-
-<div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
+<div id="listing-project-listing" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="RGF0YSUyMEVuZ2luZWVyaW5nJTJDTWFjaGluZSUyMExlYXJuaW5nJTJDTGFuZ3VhZ2UlMjBNb2RlbCUyMEZpbmUtVHVuaW5nJTJDTW9kZWwlMjBEZXBsb3ltZW50JTIwb24lMjB0aGUlMjBDbG91ZCUyQ0RhdGElMjBTdHJlYW1pbmclMkNBY2FkZW1pYw==" data-listing-file-modified-sort="1797402053746" data-listing-reading-time-sort="19" data-listing-word-count-sort="3601">
+<div class="g-col-1" data-index="0" data-categories="RGF0YSUyMEVuZ2luZWVyaW5nJTJDTWFjaGluZSUyMExlYXJuaW5nJTJDTGFuZ3VhZ2UlMjBNb2RlbCUyMEZpbmUtVHVuaW5nJTJDTW9kZWwlMjBEZXBsb3ltZW50JTIwb24lMjB0aGUlMjBDbG91ZCUyQ0RhdGElMjBTdHJlYW1pbmclMkNBY2FkZW1pYw==" data-listing-file-modified-sort="1797402488435" data-listing-reading-time-sort="19" data-listing-word-count-sort="3628">
 <a href="../projects/fifa-data-engineering-ml/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -560,7 +556,13 @@ Hands-on flight-testing experience for aircraft performance verification
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</div>
+<p><span class="small text-muted">FIFA project thumbnail photo: <a href="https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_Germany_1%E2%80%932_Japan_-_(21).jpg">2022 FIFA World Cup Germany 1–2 Japan (21)</a> by Hossein Zohrevand, Tasnim News Agency, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped and combined with tool icons.</span></p>
+
+
+
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
