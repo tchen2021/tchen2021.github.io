@@ -1,0 +1,380 @@
+---
+title: "FIFA Player Dataset: Data Engineering, MLOps, Language Model Fine-Tuning"
+pagetitle: "FIFA Data Engineering, ML and LM Fine-Tuning | Tyson Chen"
+subtitle: "From FIFA player spreadsheets to a PostgreSQL database, analytics, machine learning, a fine-tuned language model and cloud deployment"
+description: "An end-to-end data engineering and MLOps pipeline on 112,545 FIFA player records: PySpark and PostgreSQL, Kafka streaming, Spark ML and PyTorch player valuation, and a LoRA fine-tuned Qwen3 model that turns English questions into SQL."
+order: 3
+categories: [Data Engineering, Machine Learning, Language Model Fine-Tuning, Model Deployment on the Cloud, Data Streaming, Academic]
+image: thumbnail.png
+image-alt: "Left: a Japan player in blue passes the ball between two Germany players at a World Cup match. Right: white icons of the tools used, Python, PostgreSQL, Spark, Kafka, PyTorch, Docker, Google Cloud, YouTube API and Hugging Face, on a dark blue panel"
+body-classes: project-page        # hides the default title block; the custom header below replaces it
+toc: true
+toc-location: left
+toc-title: "On this page"
+---
+
+::: {.project-header}
+
+[Carnegie Mellon University · 2026]{.project-eyebrow}
+
+# FIFA Player Dataset: Data Engineering, MLOps, Language Model Fine-Tuning {.project-title .unnumbered .unlisted}
+
+[From FIFA player spreadsheets to a database, analytics, machine learning, a fine-tuned language model and cloud deployment]{.project-subtitle}
+
+A practice of the data engineering and MLOps pipeline, using FIFA player spreadsheets to create a PostgresSQL database, then performing analytics, machine learning model training, language model fine-tuning, and model deployment on the cloud.
+
+This project encapsulates and combines the majority of tools I learned in 14-763 Systems and Toolchains for AI Engineers into a cohesive workflow based on real-world data. Including but not limited to data engineering (PySpark), data streaming (Kafka), data ingestion and storage (SQL), ML frameworks (PyTorch), language models and fine-tuning, deployment of ML models to the Cloud (Google Cloud Platform) and agentic engineering (validating agentic implementation against my own)
+
+::: {.project-meta}
+Role
+: Individual project
+
+Timeline
+: Fall 2026
+
+Tools
+: Python · PostgreSQL · PySpark · Kafka · PyTorch · Docker · Google Cloud Platform · YouTube API · LoRA · Qwen3-0.6B
+:::
+
+[<i class="bi bi-github"></i> GitHub repository](https://github.com/tchen2021/FIFA_data_machine_learning_LM_fine_tuning_engineering_project){.repo-button}
+[<i class="bi bi-box-seam"></i> Qwen3 LoRA adapter on Hugging Face](https://huggingface.co/tchen2021/qwen3-sql-lora){.repo-button}
+
+::: {.project-docs}
+**Notebooks** (on GitHub, with all code and outputs)\
+[Data engineering and analytics](https://github.com/tchen2021/FIFA_data_machine_learning_LM_fine_tuning_engineering_project/blob/main/tysonc_project_data_engineering_analytics.ipynb) · [Player valuation models](https://github.com/tchen2021/FIFA_data_machine_learning_LM_fine_tuning_engineering_project/blob/main/tysonc_ML.ipynb) · [Language model fine-tuning](https://github.com/tchen2021/FIFA_data_machine_learning_LM_fine_tuning_engineering_project/blob/main/tysonc_LM_tuning.ipynb)
+:::
+
+:::
+
+::: {.stat-row}
+::: {.stat}
+[112,545]{.stat-value}
+[rows of player data available, 41 player features each row]{.stat-label}
+:::
+::: {.stat}
+[0% → 98%]{.stat-value}
+[SQL query accuracy after fine-tuning]{.stat-label}
+:::
+::: {.stat}
+[R² = 0.87]{.stat-value}
+[for the player valuation ML model]{.stat-label}
+:::
+::: {.stat}
+[Cloud]{.stat-value}
+[deployment demonstrated on Google Cloud Dataproc]{.stat-label}
+:::
+:::
+
+## The problem
+
+Suppose you are a FIFA analyst or the manager of a team, and you want to gain valuable insights that can inform your strategy that will make or break the team. By leveraging the power of the entire player dataset of all registered FIFA players across many years, you want to understand the relationships and trends at the national level, club level, and at the individual level. For instance, this project can estimate a player's overall value based on their skillsets and features, so you can decide roughly how much to pay your newest player based on sports wide data.
+
+You want a tool that can help you gain all these insights in a fast, accessible, and secure way. You don't have the experience/time to write the SQL queries yourself. No problem, this project takes of this problem.
+
+You don't want to lug around an entire computer every time you want to use the tool? No problem, this tool can be easily deployed onto the cloud at an affordable rate so you can access it on any electronic device.
+
+Want to know how much buzz your team is generating social media? This tool can also help you track your popularity on YouTube based on comments using keywords.
+
+## The dataset
+
+The [FIFA 22 complete player dataset](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset), compiled by Stefano Leone on Kaggle, holds Career Mode player data in .csv files that all share the same structure. The spreadsheets are separated by year and player gender; this project uses the 13 files from 2016 to 2022 (male players from 2017, female players from 2016). I added a year and a gender column to every record, so each row is one player in one year. Most of the columns serve as features for the machine learning models:
+
+| Group | Columns | Use |
+|---|---|---|
+| Player bio | name, age, height, weight, nationality, club, league, positions, preferred foot, contract end year | Analytics and SQL questions |
+| Overall ratings | overall, potential | Analytics and SQL questions |
+| Main skills (6) | pace, shooting, passing, dribbling, defending, physic | Model inputs |
+| Attacking (5) | crossing, finishing, heading accuracy, short passing, volleys | Model inputs |
+| Skill (5) | dribbling, curve, free-kick accuracy, long passing, ball control | Model inputs |
+| Movement (5) | acceleration, sprint speed, agility, reactions, balance | Model inputs |
+| Power (5) | shot power, jumping, stamina, strength, long shots | Model inputs |
+| Mentality (6) | aggression, interceptions, positioning, vision, penalties, composure | Model inputs |
+| Defending (3) | marking awareness, standing tackle, sliding tackle | Model inputs |
+| Goalkeeping (6) | diving, handling, kicking, positioning, reflexes, speed | Model inputs |
+| Market value | value (EUR) | Model output |
+
+: Columns of the PostgreSQL `fifa.players` table, grouped by subsection. The 41 skill ratings are the inputs of the player valuation models.
+
+## The approach
+
+The project can be broken into 4 large segments:
+
+1. The data engineering segment ingests the Kaggle FIFA player dataset and turns it into one large cleaned-up, labeled PostgreSQL database ready for further use.
+2. The data analytics include using SparkSQL functions to uncover trends within the large dataset as well as conducting live YouTube data streaming to find the most-mentioned player in the last 5 minutes based on certain keywords and YouTube comments.
+3. The PyTorch and SparkML machine learning models, a perceptron and a random-forest regressor model respectively, to predict a player's market value based on their stats.
+4. Using an open-weight language model (Qwen3-0.6B) and fine-tuning it with PyTorch to convert plain English questions to SQL queries.
+
+![The project pipeline. The data engineering, analytics, Kafka streaming and ML stages also run on a Google Cloud Dataproc Spark cluster, with PostgreSQL in Docker.](images/pipeline.png){fig-alt="Flow diagram: FIFA data (13 csv files, 2016–2022, Kaggle) goes to data engineering (add year and gender keys, PySpark), then to a PostgreSQL players table, which feeds four boxes: analytics (clubs, ages and nationalities, Spark SQL), Kafka streaming (most-mentioned player in YouTube comments; Kafka, YouTube API, Spark), ML models (predict player market value; Spark ML, PyTorch) and LM fine-tuning (English questions to SQL, 98% exact match; PyTorch, Hugging Face, Qwen3 + LoRA). A dashed box marks the stages that also run on Google Cloud Dataproc with Docker (PostgreSQL)."}
+
+## Results
+
+### Data analytics
+
+Once PySpark had ingested the data into the Postgres database, it proved to be a powerful tool for uncovering trends and answering a wide variety of questions. Here are three questions and their answers, each produced with a brief code snippet:
+
+::: {.callout-note collapse="true" appearance="simple"}
+## "In 2022, which 5 clubs had the most players with contracts ending in 2025 or later?"
+
+```python
+def q3fun1(X, Y, Z):
+    """
+    In Year X, what were the Y clubs that had the highest number of players with contracts
+    ending in year Z or after?
+    """
+    Year_X_contract_valid = df_read.filter(df_read["year"] == X).filter(df_read["club_contract_valid_until"] >= Z)
+    result = Year_X_contract_valid.groupBy("club_name").count().orderBy("count", ascending=False)
+    result.show(Y)
+    return result
+
+q3_1 = q3fun1(2022, 5, 2025)
+```
+
+::: {.callout-tip collapse="true" appearance="simple"}
+## Answer
+
+```
++--------------------+-----+
+|           club_name|count|
++--------------------+-----+
+|Academia Puerto C...|   19|
+|Sociedad Deportiv...|   14|
+|   Guayaquil City FC|   14|
+|       Dinamo Zagreb|   14|
+|          RB Leipzig|   13|
++--------------------+-----+
+only showing top 5 rows
+```
+:::
+:::
+
+::: {.callout-note collapse="true" appearance="simple"}
+## "Which 5 clubs had the highest average player age in 2020?"
+
+```python
+def q3fun2(X, Y, highest):
+    """
+    List the X clubs with the highest (or lowest) average player age for a given year Y. Clubs tied at rank X are all included.
+    highest: highest average age (True/False). If false lowest average age
+    """
+    assert X > 0, f"Value entered must be positive: {X}"
+    club_avg = df_read.filter(df_read["year"] == Y).filter("club_name is not null").groupBy("club_name").agg(avg("age").alias("avg_age")) #average age per club, players without a club dropped
+    ranked = club_avg.orderBy("avg_age", ascending=not highest) #highest=True sorts descending, highest=False sorts ascending
+    cutoff = ranked.take(X)[-1]["avg_age"] #average age of the club at rank X (last club if there are fewer than X)
+    result = ranked.filter(ranked["avg_age"] >= cutoff) if highest else ranked.filter(ranked["avg_age"] <= cutoff) #keeps every club tied with rank X
+    result.show(result.count()) #show every row, since ties can push the output past X rows
+    return result
+
+q3_2 = q3fun2(5, 2020, True)
+```
+
+::: {.callout-tip collapse="true" appearance="simple"}
+## Answer
+
+```
++--------------------+-------+
+|           club_name|avg_age|
++--------------------+-------+
+|           Fortaleza|   32.6|
+|            Cruzeiro|   31.6|
+|Club Athletico Pa...|   31.4|
+|            Botafogo|   31.4|
+|Associação Chapec...|   31.4|
++--------------------+-------+
+```
+:::
+:::
+
+::: {.callout-note collapse="true" appearance="simple"}
+## "What is the most common player nationality in each year?"
+
+```python
+def q3fun3():
+    """
+    What is the most popular nationality in the dataset for each year? (i.e. display the most
+    frequent nation for 2015, 2016, etc.).
+    """
+    for year in range(2015, 2023): #2015 - 2022 inclusively
+        print(f"Year {year}:")
+        df_read.filter(df_read["year"] == year).groupBy("nationality_name").count().orderBy("count", ascending=False).show(1) #most frequent nationality for this year
+
+q3fun3()
+```
+
+::: {.callout-tip collapse="true" appearance="simple"}
+## Answer
+
+```
+Year 2016:
+|          Sweden|   23|
+Year 2017:
+|         England| 1650|
+Year 2018:
+|         England| 1656|
+Year 2019:
+|         England| 1648|
+Year 2020:
+|         England| 1693|
+Year 2021:
+|         England| 1708|
+Year 2022:
+|         England| 1742|
+```
+
+Only female players are in the dataset for 2016. Table borders and the empty 2015 result are trimmed here; the full output is in the notebook.
+:::
+:::
+
+I wrote a similarly short PySpark function to show a histogram of player nationalities across all years in the dataset, counting each player once. I am not a close follower of FIFA, so I had no expectation of which country had the most players. England leads by a significant margin, with about 1,100 more players registered than the runner-up, Germany!
+
+![The 20 most common nationalities across 2016–2022, counting each player once. The full chart of all nationalities is in the notebook.](images/nationalities.png){fig-alt="Horizontal bar chart of unique players by nationality: England 3,324, Germany 2,224, Spain 2,120, France 2,072, Argentina 2,028, Brazil 1,749, Italy 1,334, Colombia 1,163, Japan 1,067, Chile 995, then Netherlands, Sweden, Republic of Ireland, Poland, Mexico, United States, Norway, Portugal, Korea Republic and Turkey between 733 and 969"}
+
+For the social media analytics, I set up Confluent Kafka using Docker and wrote producer and consumer Python scripts that access the YouTube API. The producer ran 5-minute data streaming loops, each time pulling 10 videos per keyword and dumping their comments into a Kafka topic. The consumer listens to the same Kafka topic, analyzes the comments based on the keywords, and determines the most commonly mentioned FIFA player in the past 5 minutes.
+
+In my run, the consumer received 415 comments. Matching players by the last word of their name produced false matches: Korean names end in a syllable of the first name ("in", "won"), and French and Italian words like "le" and "il" were counted as players too. With short surnames and common words filtered out, L. Messi would be the most-mentioned player, with 15 mentions.
+
+### Language model fine-tuning
+
+Well, what happens if you have even more questions to ask of the dataset? I wanted to automate the generation of SQL queries from a plain English sentence, so that any user can get the answer they seek without knowing SQL. I used an open-weight language model, Qwen3-0.6B, as the base, then wrote 1,000 English–SQL training pairs and 100 held-out test pairs to fine-tune the model with Low-Rank Adaptation (LoRA). I chose Qwen3-0.6B for its relative recency (April 2025) and because it runs on a MacBook with 16 GB of RAM. For the dataset, I first wrote samples by hand and then expanded them with the help of generative AI.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Click to see sample English–SQL pairs
+
+| English question | SQL query |
+|---|---|
+| Find the average dribbling skill per preferred foot | `SELECT preferred_foot, AVG(skill_dribbling) AS average_skill_dribbling FROM fifa.players GROUP BY preferred_foot;` |
+| Show the nationality and weight of players whose goalkeeper diving is between 30 and 95 | `SELECT nationality_name, weight_kg FROM fifa.players WHERE goalkeeping_diving BETWEEN 30 AND 95;` |
+| What is the average stamina for each year? | `SELECT year, AVG(power_stamina) AS average_power_stamina FROM fifa.players GROUP BY year;` |
+
+: Three pairs from the training set (`train.jsonl`).
+:::
+
+| Hyperparameter | Value |
+|---|---|
+| LoRA rank | 8 (alpha 16, on the attention q, k, v and o projections) |
+| Learning rate | 1 × 10⁻³ (AdamW) |
+| Batch size | 8 |
+| Epochs | 2 (250 steps) |
+| Device | CPU, MacBook Pro (M1 Pro, 16 GB) |
+| Training wall-clock time | 18.9 min |
+
+: LM-tuning hyperparameters
+
+![Training and test loss on the SQL tokens during fine-tuning. The loss curves indicate neither overfitting nor underfitting: both train and test curves fell together and plateaued.](images/lm_loss.png){width="75%" fig-alt="Line plot of loss versus training step from 0 to 250. Test loss starts at about 1.55 and drops to under 0.1 by step 25; the per-batch train loss and its moving average fall just as fast, and all curves stay near zero to step 250."}
+
+Accuracy is measured as exact match after whitespace normalization. Here are 2 correct and 2 incorrect LM-generated SQL queries:
+
+| English question | Ground truth | LM prediction |
+|---|---|---|
+| What is the highest crossing of players from Norway? | `SELECT MAX(attacking_crossing) AS max_attacking_crossing FROM fifa.players WHERE nationality_name = 'Norway';` | `SELECT MAX(attacking_crossing) AS max_attacking_crossing FROM fifa.players WHERE nationality_name = 'Norway';` |
+| Find the 20 players with the highest shot power | `SELECT short_name, power_shot_power FROM fifa.players ORDER BY power_shot_power DESC NULLS LAST LIMIT 20;` | `SELECT short_name, power_shot_power FROM fifa.players ORDER BY power_shot_power DESC NULLS LAST LIMIT 20;` |
+
+: Correct predictions
+
+| English question | Ground truth | LM prediction |
+|---|---|---|
+| Return the value and wage of the players with agility at least 95 | `SELECT value_eur, wage_eur FROM fifa.players WHERE movement_agility >= 95;` | `SELECT value_eur, wage FROM fifa.players WHERE movement_agility >= 95;` |
+| Find all players playing for Lazio, with a preferred right foot, with penalties under 60 and with shooting at most 90 | `SELECT * FROM fifa.players WHERE club_name = 'Lazio' AND preferred_foot = 'Right' AND mentality_penalties < 60 AND shooting <= 90;` | `SELECT * FROM fifa.players WHERE nationality_name = 'Lazio' AND preferred_foot = 'Right' AND mentality_penalties < 60 AND shooting <= 90;` |
+
+: Incorrect predictions
+
+| Question kind | Exact-match accuracy |
+|---|---|
+| **Zero-shot baseline** (before fine-tuning, 20 test questions) | **0.0%** |
+| Aggregate | 100% |
+| Between | 100% |
+| Count | 100% |
+| Group by | 100% |
+| Group by + having | 100% |
+| Group by + order + limit | 100% |
+| Multiple filters | 92% |
+| Order + limit | 100% |
+| Single filter | 92% |
+| **All 100 test questions (fine-tuned)** | **98%** |
+
+: LM generation exact-match accuracy by question kind
+
+Fine-tuning the LM proved to be a worthwhile endeavor. On the test set, the fine-tuned LM was highly accurate, improving dramatically from a zero-shot accuracy of 0% to 98%, with only 2 examples falling short of an exact match. In both, the SQL syntax is correct and most of the query matches the ground truth, but the model uses the wrong column: `wage` instead of `wage_eur` in the first, and in the second it mistakes Lazio for a country when it is a club. This result is not very surprising, as the test questions only vary feature names and values, not complexity or logic.
+
+Below are the main limitations of smaller, fine-tuned LMs: they perform a specific task well but fail to generalize much beyond the patterns and logic they were trained on. I wrote 5 novel questions with a higher level of complexity, different logic and unseen SQL keywords.
+
+| English question | Ground truth | LM prediction |
+|---|---|---|
+| What percentage of players prefer their left foot? | `SELECT 100.0 * SUM(CASE WHEN preferred_foot = 'Left' THEN 1 ELSE 0 END) / COUNT(*) AS left_foot_percentage FROM fifa.players;` | `SELECT percentage_preference_left_foot FROM fifa.players GROUP BY left_foot;` |
+| Who is the tallest goalkeeper? | `SELECT short_name, height_cm FROM fifa.players WHERE player_positions LIKE '%GK%' ORDER BY height_cm DESC NULLS LAST LIMIT 1;` | `SELECT MAX(goalkeeping) AS max_goalkeeping FROM fifa.players;` |
+| **Exact match on the 5 novel questions** | | **0%** |
+
+: For the novel questions, the model produces syntactically correct and coherent SQL queries 2 out of 5 times, but produces broken SQL queries with broken logic for the other 3.
+
+Accuracy drops rapidly from 98% to only 2 out of 5 somewhat on track when the novel questions differ in keywords and complexity, or need calculations. To make the model more robust, a more diverse training dataset would include more variation in these factors.
+
+### Player valuation models
+
+To estimate a player's value, I trained 2 machine learning models, one in Spark ML and one in PyTorch, on 41 player features. I followed proper feature engineering principles, including data cleaning and data engineering, to prepare the dataset for training. Female players were dropped, since their market value is empty in the dataset, which left 108,948 male player records, split 80/20 into training and test sets.
+
+I chose a random forest regressor for Spark and a multilayer perceptron (MLP) for PyTorch because a player's overall value is unlikely to be a simple linear combination of their skills. For example, a goalkeeper's value depends on a completely different set of ratings than a striker's. Both models can capture these nonlinear relationships, while being two fundamentally different approaches: an ensemble of decision trees versus a neural network.
+
+:::: {.columns}
+::: {.column width="48%"}
+| Random forest (Spark ML) | |
+|---|---|
+| Number of trees | 10, 20, 50 |
+| Maximum depth | 5, 8, 10 |
+| Tuning | 3-fold cross-validation, 9 combinations |
+| Inputs | 41 features, standardized |
+
+: Random forest hyperparameters
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+| MLP (PyTorch) | |
+|---|---|
+| Hidden layers | (32, 32), (64, 64), (128, 128), ReLU |
+| Learning rate | 10⁻², 10⁻³, 10⁻⁴ (AdamW, cosine schedule) |
+| Epochs, batch size | 10, 256 |
+| Tuning | 10% validation split, 9 combinations |
+
+: MLP hyperparameters
+:::
+::::
+
+![Training and validation loss of the best MLP configuration (hidden layers 128 × 128, learning rate 0.01).](images/mlp_loss.png){width="70%" fig-alt="Line plot titled Best config: hidden=(128, 128), lr=0.01, of MSE loss in million euros squared versus epoch 0 to 9. Train loss falls from about 15 to 5 and validation loss from about 16.5 to 5.5, close together throughout."}
+
+| Model | Best hyperparameters | Test RMSE (million EUR) | Test R² |
+|---|---|---|---|
+| Random forest (Spark ML) | 50 trees, maximum depth 10 | 2.384 | 0.849 |
+| MLP (PyTorch) | hidden layers (128, 128), learning rate 0.01 | 2.208 | 0.871 |
+
+: We can see from the RMSE figures that both models have an error on the order of €2m. Objectively, this is no small figure. However, in the big business of FIFA, where the top players are valued in the hundreds of millions, this error is only 1–2%.
+
+After tuning, both models performed very similarly, with the MLP slightly ahead at a test R² of about 0.87, compared to 0.85 for the random forest. This margin is small enough that I would not consider either model clearly better for this dataset. For both models, the best configuration landed at the edge of the tuning grid (the deepest trees, and the largest network with the highest learning rate), which suggests further gains are possible with more model capacity, at the cost of longer training times on a personal computer. Most of the remaining error likely comes from the small number of very highly valued star players, whose values are hard to predict from skill ratings alone.
+
+## Summary and next steps
+
+- **Scale up the data.** With more time and computing resources, I would scale up the dataset to measure the runtime advantage that scalable tools like PySpark have over single-node SQL frameworks, especially on larger server clusters.
+- **Larger or smaller language models.** The light Qwen3-0.6B model makes the tool accessible, since it runs on most laptops. With more computing resources, a larger and more powerful open-weight model could improve accuracy, especially on the novel questions. Going the opposite direction, I would like to experiment with deploying the ML model or LM on the edge through knowledge distillation, and test it on embedded hardware like a Raspberry Pi with Edge Impulse.
+- **Local versus cloud training time.** On my MacBook Pro (M1 Pro, 16 GB), LoRA fine-tuning took 18.9 minutes on the CPU and the full ML notebook (random forest and MLP tuning) took about 25 minutes. With additional time, I would time the same training on the Google Cloud Dataproc cluster and compare.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Technical appendix
+
+**Local machine:** MacBook Pro, M1 Pro, 16 GB RAM, macOS Sequoia, Python 3.11. Spark runs locally (`local[*]`) with 8 GB of driver memory. The full ML notebook runs in about 25 minutes.
+
+**Open-weight model:** Qwen/Qwen3-0.6B from the Hugging Face Hub: 596 M parameters, 28 decoder layers, hidden size 1,024, 16 attention heads (8 key-value heads), vocabulary of 151,936 tokens. Loaded in fp32 (2.4 GB) and run on the CPU.
+
+**LoRA:** rank 8, alpha 16, applied to the q, k, v and o attention projections: 2,293,760 trainable parameters (0.38% of 598 M). Loss on the SQL tokens only; prompts padded on the left. Greedy decoding with up to 128 new tokens. Libraries: PyTorch 2.15, transformers 5.27, peft 0.22.
+
+**Random forest:** Spark ML `RandomForestRegressor` (seed 42) in a pipeline with `VectorAssembler` and `StandardScaler`, fit on the training set only. Missing main-skill ratings for goalkeepers and goalkeeping speed for outfield players are filled with 0 (not rated).
+
+**MLP:** two hidden layers with ReLU and one linear output, MSE loss, AdamW (weight decay 10⁻⁴) with a cosine learning-rate schedule. The best epoch of each configuration is saved by validation RMSE. Market value is predicted in millions of euros.
+:::
+
+```{=html}
+<nav class="project-nav" aria-label="Project navigation">
+  <span class="nav-prev"></span>
+  <a class="nav-all" href="../index.html">All projects</a>
+  <a class="nav-next" href="../gauge-master/index.html">Next: Gauge Master →</a>
+</nav>
+```
