@@ -726,7 +726,30 @@ Year 2022:
 </figure>
 </div>
 <p>For the social media analytics, I set up Confluent Kafka using Docker and wrote producer and consumer Python scripts that access the YouTube API. The producer ran 5-minute data streaming loops, each time pulling 10 videos per keyword and dumping their comments into a Kafka topic. The consumer listens to the same Kafka topic, analyzes the comments based on the keywords, and determines the most commonly mentioned FIFA player in the past 5 minutes.</p>
-<p>In my run, the consumer received 415 comments. Matching players by the last word of their name produced false matches: Korean names end in a syllable of the first name (“in”, “won”), and French and Italian words like “le” and “il” were counted as players too. With short surnames and common words filtered out, L. Messi would be the most-mentioned player, with 15 mentions.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row quarto-layout-valign-top">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/kafka_producer.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Publisher"><img src="images/kafka_producer.png" class="img-fluid figure-img" alt="Terminal output of producer_fifa.py: one line per YouTube video for the keywords fifa world cup, soccer, football and fifa, each reporting how many comments were published to Kafka, from 0 to 20"></a></p>
+<figcaption>Publisher</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/kafka_consumer.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Consumer"><img src="images/kafka_consumer.png" class="img-fluid figure-img" alt="Terminal output of consumer_fifa.py: listening to the Kafka topic fifa_comments for 6 minutes, received 415 comments, then the top 10 mentioned surnames, led by in with 27 mentions (Jeong Chi In), eng, il, le and messi with 15 mentions, and the line Most popular player: Jeong Chi In with 27 mentions"></a></p>
+<figcaption>Consumer</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="group-caption">
+<p>The Kafka publisher (left) and consumer (right) running side by side in one streaming run. Username and file paths are blurred.</p>
+</div>
+<p>In this run, the producer pulled comments for keywords such as “fifa world cup”, “soccer” and “football”, and the consumer received 415 comments in its 6-minute window. The consumer named Jeong Chi In the most popular player with 27 mentions, but this is a false match: players are matched by the last word of their name, and “in” is a common English word. L. Messi, with 15 mentions, was the only clearly correct result in the top 10. Most of the other top matches were short Korean name syllables that are also English words (“un”, “won”, “do”), French and Italian words like “le” and “il”, or common words like “just”. Ignoring surnames shorter than 4 letters and a short list of common English words would make L. Messi the most popular player, at the cost of no longer matching real 3-letter surnames like Son.</p>
 </section>
 <section id="language-model-fine-tuning" class="level3">
 <h3 class="anchored" data-anchor-id="language-model-fine-tuning">Language model fine-tuning</h3>
@@ -810,7 +833,7 @@ Year 2022:
 </table>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/lm_loss.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Training and test loss on the SQL tokens during fine-tuning. The loss curves indicate neither overfitting nor underfitting: both train and test curves fell together and plateaued."><img src="images/lm_loss.png" class="img-fluid figure-img" style="width:75.0%" alt="Line plot of loss versus training step from 0 to 250. Test loss starts at about 1.55 and drops to under 0.1 by step 25; the per-batch train loss and its moving average fall just as fast, and all curves stay near zero to step 250."></a></p>
+<p><a href="images/lm_loss.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Training and test loss on the SQL tokens during fine-tuning. The loss curves indicate neither overfitting nor underfitting: both train and test curves fell together and plateaued."><img src="images/lm_loss.png" class="img-fluid figure-img" style="width:75.0%" alt="Line plot of loss versus training step from 0 to 250. Test loss starts at about 1.55 and drops to under 0.1 by step 25; the per-batch train loss and its moving average fall just as fast, and all curves stay near zero to step 250."></a></p>
 <figcaption>Training and test loss on the SQL tokens during fine-tuning. The loss curves indicate neither overfitting nor underfitting: both train and test curves fell together and plateaued.</figcaption>
 </figure>
 </div>
@@ -1031,7 +1054,7 @@ Year 2022:
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/mlp_loss.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Training and validation loss of the best MLP configuration (hidden layers 128 × 128, learning rate 0.01)."><img src="images/mlp_loss.png" class="img-fluid figure-img" style="width:70.0%" alt="Line plot titled Best config: hidden=(128, 128), lr=0.01, of MSE loss in million euros squared versus epoch 0 to 9. Train loss falls from about 15 to 5 and validation loss from about 16.5 to 5.5, close together throughout."></a></p>
+<p><a href="images/mlp_loss.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Training and validation loss of the best MLP configuration (hidden layers 128 × 128, learning rate 0.01)."><img src="images/mlp_loss.png" class="img-fluid figure-img" style="width:70.0%" alt="Line plot titled Best config: hidden=(128, 128), lr=0.01, of MSE loss in million euros squared versus epoch 0 to 9. Train loss falls from about 15 to 5 and validation loss from about 16.5 to 5.5, close together throughout."></a></p>
 <figcaption>Training and validation loss of the best MLP configuration (hidden layers 128 × 128, learning rate 0.01).</figcaption>
 </figure>
 </div>
