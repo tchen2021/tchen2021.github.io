@@ -37,9 +37,9 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 - Important content is reachable in at most 1–2 clicks. Test every link and nav item before publishing.
 
 ### Landing page
-- It's the first impression, so it should be easy to understand, with the pinned navbar and clear navigation.
-- Name plus one strong positioning line (the aerospace-to-AI/ML story), not a generic greeting.
-- 2–3 featured projects with thumbnails, linking into the projects listing.
+- The home page IS the projects listing (Tyson's decision, 2026-12-17): no separate splash page, so work is 0 clicks away.
+- Above the grid, a short header: name, Tyson's positioning line and paragraph, "Seeking positions in …", and Resume / About me / Contact buttons. Keep it short so project cards show on the first screen.
+- `/projects/` redirects to the home page (`aliases` in `index.qmd`); the navbar "Projects" item and the site title both go home.
 
 ### About / resume page (CMU)
 - Present, past and what Tyson is looking for next.
@@ -93,7 +93,7 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 
 ## Folder conventions
 - One folder per project under `projects/<lowercase-hyphen-name>/` with `index.qmd`, notebooks, `thumbnail.png`
-- `projects/index.qmd` is a grid listing with categories
+- The project grid listing with categories lives on the home page (`index.qmd`)
 - Shared files in `files/` (resume PDF) and `images/`
 
 ## Pre-publish checklist
@@ -121,13 +121,13 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 - [x] Sandstone/darkly theme + navbar in `_quarto.yml`, `dark.scss`, placeholder pages
 - [x] First `quarto publish gh-pages` + Pages source set to `gh-pages`
 - [x] About page (bio, headshot, resume PDF, contact form)
-- [ ] Landing page (positioning line, featured projects)
+- [x] Landing page (home = header + project listing)
 - [ ] Project listing + first AI/ML and aerospace project pages
 - [ ] Visual identity: shared Matplotlib style, 16:9 thumbnails, favicon, footer, open-graph
 - [ ] Run pre-publish checklist; add site link to resume and LinkedIn
 
 ## Build log (what exists now; read before continuing)
-Last updated 2026-12-16. Live at https://tchen2021.github.io
+Last updated 2026-12-17. Live at https://tchen2021.github.io
 
 ### Site-wide
 - `_quarto.yml`: favicon `images/favicon.png` (TC monogram, Roboto Bold #f8f5f0 on rounded #325d88 square, 192px); pinned navbar; title "Tyson Chen" left; right: Projects, Research, About | Resume (`files/tyson-chen-resume.pdf`), Contact (`about.html#contact`), LinkedIn, GitHub icons. `link-external-icon` + `link-external-newwindow` on. `resources: files/`.
@@ -136,14 +136,13 @@ Last updated 2026-12-16. Live at https://tchen2021.github.io
 - Links inside YAML/listing that point at an anchor must name the page (`about.html#contact`); a bare `#contact` gets rewritten to the home page.
 
 ### Pages
-- `index.qmd`: still Quarto scaffold text → next task (Landing page).
+- `index.qmd`: home page = header (Tyson's positioning text, grammar-edited) + project grid listing (`projects/*/index.qmd`, 2 columns, sorted by `order:`, fields image/title/subtitle/categories, `#project-listing` div) + FIFA thumbnail CC BY credit below. `body-classes: home-page` hides the title block (`.home-header`, `.home-name`, `.home-tagline` in `styles.css`). `aliases: projects/index.html` keeps the old listing URL working. Project pages' "All projects" links point to `../../index.html`.
 - `about.qmd`: trestles template, headshot `images/headshot.jpg` (resized, no metadata), bio (Tyson's text, grammar-edited), Education, Formspree contact form (`https://formspree.io/f/mzegezpo`, AJAX submit, honeypot `_gotcha`; tested working).
-- `files/tyson-chen-resume.pdf`: copy of Tyson's resume with the phone number redacted, 180° rotation flag cleared, PDF title "Tyson Chen – Resume". The original in OneDrive still has the phone number and the old wixsite link.
+- `files/tyson-chen-resume.pdf`: copy of Tyson's resume with the phone number redacted, 180° rotation flag cleared, PDF title "Tyson Chen – Resume". Contact line rebuilt (2026-12-17, PyMuPDF, embedded EB Garamond, re-centered) so the website link reads `tchen2021.github.io` → https://tchen2021.github.io instead of the wixsite. The original in OneDrive still has the phone number and the old wixsite link.
 - `research.qmd`: placeholder ("Coming soon.").
-- `projects/index.qmd`: grid listing, 2 columns, sorted by `order:`, fields image/title/subtitle/categories.
 
 ### Projects (in listing order)
-- `projects/fifa-data-engineering-ml/` (`order: 3`, first): FIFA Player Dataset (CMU 14-763 Systems and Toolchains course project, individual, Fall 2026). Text from `~/Downloads/project content FIFA data engineering machine learning language model fine tuning.pdf`; content from `OneDrive…/14763 Sys Tool Chains for AI Eng/project/FIFA_data_machine_learning_LM_fine_tuning_engineering_project` (repo `github.com/tchen2021/FIFA_data_machine_learning_LM_fine_tuning_engineering_project`, checked: no secrets). Tyson asked to keep his original wording in the blurb, stat tiles, The problem and The approach (exception to the blurb-hook rule); analytics/LM/valuation text grammar-edited. Static figures (no notebook embeds; notebooks linked on GitHub): `images/pipeline.png` (from `~/Downloads/fifa_pipeline.png`), `nationalities.png` (top 20 re-plotted from printed q3fun4 output), `lm_loss.png`, `mlp_loss.png`. Collapsible callouts for Q&A, sample pairs and technical appendix. Buttons: GitHub + Hugging Face adapter (`huggingface.co/tchen2021/qwen3-sql-lora`). Thumbnail: Tyson's Creative Commons match photo (left) + white simple-icons tool glyphs on #1e3a57 (right), rendered from HTML with headless Chrome. Photo: Wikimedia Commons "2022 FIFA World Cup Germany 1–2 Japan (21)" by Hossein Zohrevand, Tasnim News Agency, CC BY 4.0; credit line (with "cropped and combined with tool icons") at the bottom of the project page and below the listing in `projects/index.qmd` (listing placed in a `#project-listing` div). Keep both credits if the thumbnail stays. Kafka publisher/consumer terminal screenshots (`images/kafka_producer.png`, `kafka_consumer.png`): TextEdit window painted out, username and file paths blurred (never publish the originals). No demo video (Tyson's choice); cloud timings unavailable (future work). Next → Gauge Master.
+- `projects/fifa-data-engineering-ml/` (`order: 3`, first): FIFA Player Dataset (CMU 14-763 Systems and Toolchains course project, individual, Fall 2026). Text from `~/Downloads/project content FIFA data engineering machine learning language model fine tuning.pdf`; content from `OneDrive…/14763 Sys Tool Chains for AI Eng/project/FIFA_data_machine_learning_LM_fine_tuning_engineering_project` (repo `github.com/tchen2021/FIFA_data_machine_learning_LM_fine_tuning_engineering_project`, checked: no secrets). Tyson asked to keep his original wording in the blurb, stat tiles, The problem and The approach (exception to the blurb-hook rule); analytics/LM/valuation text grammar-edited. Static figures (no notebook embeds; notebooks linked on GitHub): `images/pipeline.png` (from `~/Downloads/fifa_pipeline.png`), `nationalities.png` (top 20 re-plotted from printed q3fun4 output), `lm_loss.png`, `mlp_loss.png`. Collapsible callouts for Q&A, sample pairs and technical appendix. Buttons: GitHub + Hugging Face adapter (`huggingface.co/tchen2021/qwen3-sql-lora`). Thumbnail: Tyson's Creative Commons match photo (left) + white simple-icons tool glyphs on #1e3a57 (right), rendered from HTML with headless Chrome. Photo: Wikimedia Commons "2022 FIFA World Cup Germany 1–2 Japan (21)" by Hossein Zohrevand, Tasnim News Agency, CC BY 4.0; credit line (with "cropped and combined with tool icons") at the bottom of the project page and below the listing on the home page `index.qmd`. Keep both credits if the thumbnail stays. Kafka publisher/consumer terminal screenshots (`images/kafka_producer.png`, `kafka_consumer.png`): TextEdit window painted out, username and file paths blurred (never publish the originals). No demo video (Tyson's choice); cloud timings unavailable (future work). Next → Gauge Master.
 0. `projects/gauge-master/` (`order: 5`): Gauge Master, CMU 24-678 Computer Vision for Engineers, Fall 2026 (team of 4; Tyson built the gauge reader). Text from `~/Downloads/gauge master project content.docx`; follows his outline (The problem, What we did, Results, Next steps; no stat tiles; thumbnail photo also shown at the top of the page). Final report (43 pp; Sec. IV.A rewritten to say the hardware was assembled and tested, placeholder ref [5] removed and refs renumbered, patched with PyMuPDF since there is no LaTeX source) + presentation (11 slides) PDFs in `files/`; Drive demo video; slide 2 photos upscaled 2x + sharpened; thumbnail = panel crop of `IMG_8367.JPG` (EXIF/GPS stripped). Repo button → `github.com/tchen2021/gauge_master` (`jira.env` deleted and gitignored 2026-12-12; the token is still in git history until revoked). Previous ← FIFA; Next → Eigenfaces.
 - `projects/eigenfaces/` (`order: 7`): Eigenfaces, CMU 24-678 PS8 + optional PS8-2 (individual). Option 2 notebook format: `index.qmd` case study with `{{< embed eigenfaces.ipynb#<label> >}}` figures (labels histogram, pca-3d, eigenfaces, confusion-matrix, accuracy-sweep; captions/alt text set as `fig-cap`/`fig-alt` in the notebook cells). `eigenfaces.ipynb` is a site copy of `OneDrive…/24678_Computer_Vision/ps8/ps8.ipynb`: raw YAML front-matter cell, `__main__` guard removed and the last cell split per output (outputs untouched, not re-run). Quarto links notebooks to `eigenfaces-preview.html` (has a Download button); a manual `{download}` link to the .ipynb gets rewritten to .html, so don't use one. Page numbers come from the notebook run (61.4% variance, 36.0% at 8 PCs, 74–75% plateau), which differ from Tyson's report (unseeded shuffle); report PDF intentionally not posted. Intro paragraph is a plain-language hook (Tyson's request: recruiters first, technical detail under What I did). Previous ← Gauge Master; Next → Vulture.
 1. `projects/senior-capstone-vulture/` (`order: 10`): Vulture senior aircraft design capstone, Cal Poly 2024–2025. Text from Tyson's Word doc `~/Downloads/project content – senior aircraft design.docx`. Previous ← Eigenfaces. Repo + Wraith Aerospace website buttons; Design Review (53 pp) and Product Brochure (12 pp) PDFs in `files/`; slide images trimmed of slide chrome; top image has no caption (Tyson's choice). Next → DBF.

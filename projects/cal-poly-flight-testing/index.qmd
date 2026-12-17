@@ -79,7 +79,7 @@ From this course I:
 ```{=html}
 <nav class="project-nav" aria-label="Project navigation">
   <a class="nav-prev" href="../cal-poly-dbf-propulsion/index.html">← Previous: Cal Poly DBF Propulsion</a>
-  <a class="nav-all" href="../index.html">All projects</a>
+  <a class="nav-all" href="../../index.html">All projects</a>
   <span class="nav-next"></span>
 </nav>
 ```

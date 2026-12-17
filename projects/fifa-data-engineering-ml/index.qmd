@@ -386,7 +386,7 @@ After tuning, both models performed very similarly, with the MLP slightly ahead 
 ```{=html}
 <nav class="project-nav" aria-label="Project navigation">
   <span class="nav-prev"></span>
-  <a class="nav-all" href="../index.html">All projects</a>
+  <a class="nav-all" href="../../index.html">All projects</a>
   <a class="nav-next" href="../gauge-master/index.html">Next: Gauge Master →</a>
 </nav>
 ```

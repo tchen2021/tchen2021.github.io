@@ -110,7 +110,7 @@ Accuracy rises steeply with more components, from 31% with 3 to 41% with 10, 61%
 ```{=html}
 <nav class="project-nav" aria-label="Project navigation">
   <a class="nav-prev" href="../gauge-master/index.html">← Previous: Gauge Master</a>
-  <a class="nav-all" href="../index.html">All projects</a>
+  <a class="nav-all" href="../../index.html">All projects</a>
   <a class="nav-next" href="../senior-capstone-vulture/index.html">Next: Vulture Aircraft Design →</a>
 </nav>
 ```

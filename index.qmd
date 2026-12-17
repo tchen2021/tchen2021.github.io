@@ -1,7 +1,41 @@
 ---
 title: "Tyson Chen"
+pagetitle: "Tyson Chen | AI & Mechanical Engineering Portfolio"
+description: "Carnegie Mellon master's student in AI & Mechanical Engineering, building and researching AI and machine learning driven systems. Seeking roles in machine learning, data engineering, computer vision, and manufacturing and industrial automation."
+body-classes: home-page            # hides the default title block; the header below replaces it
+toc: false
+aliases:
+  - projects/index.html            # old Projects listing URL redirects here
+listing:
+  id: project-listing              # placed in the div below so the header comes first and the credit line follows
+  contents: "projects/*/index.qmd"
+  type: grid
+  grid-columns: 2
+  sort: "order"                    # manual order, strongest first (set `order:` in each project)
+  categories: true
+  fields: [image, title, subtitle, categories]
+  image-height: 220px
 ---
 
-This is a Quarto website.
+::: {.home-header}
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+# Tyson Chen {.home-name .unnumbered .unlisted}
+
+[Carnegie Mellon University master's student in AI & Mechanical Engineering, building and researching AI and machine learning driven systems.]{.home-tagline}
+
+I aim to tackle complex systems as an upcoming machine learning engineer to make them more optimized, reliable, and automated. I am currently researching generative manufacturing methods that couple engineering specifications, manufacturing constraints, and supply-chain considerations with AI-tool orchestration.
+
+**Seeking positions in** Machine Learning, Data Engineering, Computer Vision, and Manufacturing & Industrial Automation.
+
+[<i class="bi bi-file-earmark-pdf"></i> Resume](files/tyson-chen-resume.pdf){.repo-button}
+[<i class="bi bi-person"></i> About me](about.qmd){.repo-button}
+[<i class="bi bi-envelope"></i> Contact](about.qmd#contact){.repo-button}
+
+:::
+
+## Projects {.unnumbered}
+
+::: {#project-listing}
+:::
+
+[FIFA project thumbnail photo: [2022 FIFA World Cup Germany 1–2 Japan (21)](https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_Germany_1%E2%80%932_Japan_-_(21).jpg) by Hossein Zohrevand, Tasnim News Agency, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped and combined with tool icons.]{.small .text-muted}

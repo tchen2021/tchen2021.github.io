@@ -10,7 +10,7 @@ website:
     pinned: true               # fixed menu bar
     right:                     # site title stays left (Home); everything else on the right
       - text: "Projects"
-        href: projects/index.qmd
+        href: index.qmd
       - text: "Research"
         href: research.qmd
       - text: "About"
