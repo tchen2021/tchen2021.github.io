@@ -199,3 +199,23 @@
   font-size: 0.875rem;
   color: var(--bs-secondary-color);
 }
+
+/* ---------- Home page: name, positioning line, then the project grid ---------- */
+.home-page #title-block-header { display: none; }
+.home-header {
+  margin: 0.5rem 0 2rem;
+  max-width: 48rem;               /* readable line length above the wide grid */
+}
+.home-header h1.home-name {
+  margin: 0 0 0.4rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+  border-bottom: none;
+}
+.home-tagline {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: var(--bs-secondary-color);
+  margin-bottom: 1rem;
+}
