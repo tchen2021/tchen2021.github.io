@@ -127,7 +127,7 @@ Sources: the CMU "Online Portfolios: From Construction to Presentation" guidelin
 - [ ] Run pre-publish checklist; add site link to resume and LinkedIn
 
 ## Build log (what exists now; read before continuing)
-Last updated 2026-12-17. Live at https://tchen2021.github.io
+Last updated 2026-12-23. Live at https://tchen2021.github.io
 
 ### Site-wide
 - `_quarto.yml`: favicon `images/favicon.png` (TC monogram, Roboto Bold #f8f5f0 on rounded #325d88 square, 192px); pinned navbar; title "Tyson Chen" left; right: Projects, Research, About | Resume (`files/tyson-chen-resume.pdf`), Contact (`about.html#contact`), LinkedIn, GitHub icons. `link-external-icon` + `link-external-newwindow` on. `resources: files/`.
@@ -138,7 +138,7 @@ Last updated 2026-12-17. Live at https://tchen2021.github.io
 ### Pages
 - `index.qmd`: home page = header (Tyson's positioning text, grammar-edited) + project grid listing (`projects/*/index.qmd`, 2 columns, sorted by `order:`, fields image/title/subtitle/categories, `#project-listing` div) + FIFA thumbnail CC BY credit below. `body-classes: home-page` hides the title block (`.home-header`, `.home-name`, `.home-tagline` in `styles.css`). `aliases: projects/index.html` keeps the old listing URL working. Project pages' "All projects" links point to `../../index.html`.
 - `about.qmd`: trestles template, headshot `images/headshot.jpg` (resized, no metadata), bio (Tyson's text, grammar-edited), Education, Formspree contact form (`https://formspree.io/f/mzegezpo`, AJAX submit, honeypot `_gotcha`; tested working).
-- `files/tyson-chen-resume.pdf`: copy of Tyson's resume with the phone number redacted, 180° rotation flag cleared, PDF title "Tyson Chen – Resume". Contact line rebuilt (2026-12-17, PyMuPDF, embedded EB Garamond, re-centered) so the website link reads `tchen2021.github.io` → https://tchen2021.github.io instead of the wixsite. The original in OneDrive still has the phone number and the old wixsite link.
+- `files/tyson-chen-resume.pdf`: public copy of Tyson's December 2026 resume (source: `OneDrive…/Professional Development Career Search/resumes/internship first Semiconductor Aircraft/Chen Thai Sheng (Tyson) Resume.pdf`, Google Docs export). Phone number removed by rebuilding the contact line with PyMuPDF (redact the line, re-insert email | LinkedIn | `tchen2021.github.io` in the embedded EB Garamond, blue + underlined, links re-added, centered at x=306); PDF title "Tyson Chen – Resume". Repeat this for every new resume version: the originals always include the phone number.
 - `research.qmd`: placeholder ("Coming soon.").
 
 ### Projects (in listing order)
